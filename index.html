@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2b4a67">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="data:,">
+<title>日文學習小教室</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f2f7fb; --surface:#ffffff; --surface-alt:#e8f1f8; --text:#24313d; --dim:#5d7285;
+  --border:#d7e5ef; --accent:#4a86b8; --accent-strong:#2b4a67; --accent-soft:#dcecf7;
+  --pink:#c95f82; --pink-soft:#fbe9ef; --gold:#b57d16; --gold-soft:#faf0da;
+  --green:#2f7d5b; --green-soft:#e2f3ea; --red:#c2433f; --red-soft:#fbe7e6;
+  --on-accent:#ffffff; --shadow:0 10px 30px rgba(43,74,103,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#101a24; --surface:#1a2836; --surface-alt:#22344a; --text:#e8f1f8; --dim:#a7bccd;
+    --border:#2e4359; --accent:#7fb3d9; --accent-strong:#c4dff3; --accent-soft:#243d57;
+    --pink:#f2a7bb; --pink-soft:#3d2733; --gold:#e8b64c; --gold-soft:#3a2f18;
+    --green:#6fce9f; --green-soft:#1d3629; --red:#ef9a96; --red-soft:#3d2222;
+    --on-accent:#12222f; --shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,-apple-system,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.jp{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic","PingFang TC",sans-serif}
+.romaji{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.01em}
+.wrap{width:min(760px,100%);margin:0 auto;padding:20px 16px 112px}
+.hero{background:var(--accent-soft);border-radius:28px;padding:22px 20px 24px}
+.hero .kicker{margin:0;color:var(--accent-strong);font-weight:700;font-size:.92rem}
+.hero h1{margin:6px 0 0;color:var(--accent-strong);font-size:clamp(1.75rem,6vw,2.35rem);line-height:1.25}
+.hero .sub{margin:10px 0 0;color:var(--dim);line-height:1.6}
+.progress-row{display:flex;align-items:center;gap:12px;margin-top:18px}
+.bar{flex:1;height:12px;border-radius:999px;background:var(--surface);overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:999px;background:var(--accent);transition:width .35s ease}
+.progress-num{font-weight:800;color:var(--accent-strong);white-space:nowrap}
+.primary{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;
+  margin-top:18px;padding:14px 22px;border-radius:999px;background:var(--accent);
+  color:var(--on-accent);font-size:1.08rem;font-weight:800;box-shadow:var(--shadow);
+}
+.primary:active{transform:translateY(1px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.stat{background:var(--surface);border-radius:24px;padding:16px;text-align:left;min-height:118px}
+.stat .num{font-size:1.55rem;font-weight:800;margin:8px 0 2px}
+.stat .lab{color:var(--dim);font-size:.82rem;line-height:1.45}
+.icon{width:23px;height:23px;flex:none}
+h2.section{font-size:1.18rem;margin:30px 0 12px}
+.level-card{width:100%;background:var(--surface);border-radius:24px;padding:16px;text-align:left;margin-bottom:12px}
+.level-card.current{box-shadow:inset 0 0 0 2px var(--accent)}
+.level-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.level-head b{font-size:1.02rem}.level-head span{color:var(--dim);font-weight:500}
+.level-head .count{color:var(--dim);font-size:.9rem;white-space:nowrap}
+.level-card .bar{background:var(--surface-alt);margin-top:10px;height:10px}
+.level-note{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:.84rem;margin-top:10px}
+.level-note .icon{width:15px;height:15px}
+.download-card{background:var(--surface);border-radius:24px;padding:18px;margin-top:26px}
+.download-card h2{margin:0 0 6px;font-size:1.12rem}
+.download-card p{margin:0;color:var(--dim);line-height:1.65;font-size:.94rem}
+.download-btn{
+  display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:14px;
+  padding:13px 18px;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent-strong);font-weight:800;
+}
+.status{margin-top:10px;color:var(--green);font-weight:700;font-size:.92rem;min-height:1.2em}
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);
+  border-top:1px solid var(--border);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.bottom-nav .inner{width:min(760px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.bottom-nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;color:var(--dim);font-size:.78rem;font-weight:700}
+.bottom-nav button[aria-pressed="true"]{color:var(--accent-strong)}
+.page-title{font-size:1.65rem;margin:4px 0 6px}
+.page-sub{color:var(--dim);margin:0;line-height:1.6}
+.level-tabs{display:flex;gap:8px;margin:18px 0 16px}
+.level-tabs button{flex:1;border-radius:999px;padding:9px 4px;background:var(--surface);color:var(--dim);font-weight:800}
+.level-tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.chapter{background:var(--surface);border-radius:24px;padding:16px;margin-bottom:12px}
+.chapter-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.chapter-head b{line-height:1.45}
+.badge-pill{display:inline-flex;align-items:center;gap:5px;flex:none;border-radius:999px;padding:4px 9px;background:var(--surface-alt);color:var(--dim);font-size:.76rem;font-weight:700}
+.badge-pill.earned{background:var(--gold-soft);color:var(--gold)}
+.badge-pill .icon{width:14px;height:14px}
+.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.round-btn{display:flex;align-items:center;justify-content:center;gap:5px;border-radius:16px;padding:11px 4px;background:var(--surface-alt);color:var(--dim);font-weight:800}
+.round-btn.done{background:var(--green-soft);color:var(--green)}
+.round-btn.next{background:var(--accent);color:var(--on-accent)}
+.round-btn .icon{width:16px;height:16px}
+.badge-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.badge-grid.chapters{grid-template-columns:repeat(3,1fr)}
+.badge-cell{background:var(--surface);border-radius:22px;padding:14px 8px;text-align:center;opacity:.62}
+.badge-cell.earned{background:var(--gold-soft);opacity:1}
+.badge-cell.earned.pink{background:var(--pink-soft)}
+.badge-cell .icon{width:29px;height:29px;margin:0 auto;color:var(--dim)}
+.badge-cell.earned .icon{color:var(--gold)}
+.badge-cell.earned.pink .icon{color:var(--pink)}
+.badge-cell b{display:block;font-size:.78rem;line-height:1.35;margin-top:7px}
+.badge-cell span{display:block;color:var(--dim);font-size:.72rem;margin-top:3px;line-height:1.35}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.back-btn{display:inline-flex;align-items:center;gap:4px;background:var(--surface);border-radius:999px;padding:8px 14px 8px 10px;font-weight:800}
+.back-btn .icon{width:19px;height:19px}
+.romaji-toggle{display:inline-flex;align-items:center;gap:8px;color:var(--dim);font-weight:700;padding:8px 2px;cursor:pointer}
+.romaji-toggle input{width:21px;height:21px;accent-color:var(--accent);margin:0}
+.lesson-kicker{color:var(--accent);font-weight:800;margin:20px 0 0;line-height:1.5}
+.lesson-title{font-size:clamp(1.45rem,5vw,1.9rem);line-height:1.35;margin:6px 0 0}
+.lesson-sub{color:var(--dim);line-height:1.65;margin:8px 0 0}
+.card{background:var(--surface);border-radius:24px;padding:17px;margin-bottom:12px}
+.card.alt{background:var(--accent-soft)}
+.speaker-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.speaker{color:var(--accent-strong);font-size:.82rem;font-weight:800}
+.speak-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;background:var(--surface);color:var(--accent);flex:none}
+.card.alt .speak-btn{background:var(--surface)}
+.speak-btn .icon{width:20px;height:20px}
+.jp-line{font-size:1.28rem;font-weight:700;line-height:1.55;margin:5px 0 0}
+.kana{color:var(--dim);margin:3px 0 0;line-height:1.55}
+.romaji-line{color:var(--dim);font-size:.92rem;margin:2px 0 0;line-height:1.55;overflow-wrap:anywhere}
+.zh{margin:7px 0 0;line-height:1.6}
+.parts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.part{display:inline-flex;align-items:center;gap:7px;background:var(--bg);border-radius:999px;padding:4px 5px 4px 11px;font-weight:700}
+.role{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 8px;font-size:.76rem;font-weight:800}
+.role i{width:8px;height:8px;border-radius:50%;background:currentColor;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.vocab-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.vocab-word{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.vocab-word .word{font-size:1.55rem;font-weight:800}
+.vocab-word .reading{color:var(--dim)}
+.vocab-zh{font-weight:800;margin:8px 0 0}
+.vocab-note{color:var(--dim);line-height:1.65;margin:4px 0 0;font-size:.94rem}
+.quiz-q{font-size:1.13rem;font-weight:700;line-height:1.6;margin:7px 0 0}
+.options{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}
+@media(min-width:620px){.options{grid-template-columns:1fr 1fr}.badge-grid.chapters{grid-template-columns:repeat(4,1fr)}}
+.option{background:var(--surface-alt);border-radius:17px;padding:13px 15px;text-align:left;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.option.correct{background:var(--green-soft);color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
+.option.wrong{background:var(--red-soft);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.option:disabled{cursor:default;opacity:1}
+.feedback{line-height:1.65;margin:13px 0 0}
+.feedback b.good{color:var(--green)}.feedback b.bad{color:var(--red)}
+.score{text-align:center;font-weight:800;margin:14px 0 0}
+.flip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flip-scene{perspective:900px;height:178px}
+.flip-btn{display:block;width:100%;height:100%;padding:0;text-align:center}
+.flip-inner{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,.1,.2,1)}
+.flip-inner.flipped{transform:rotateY(180deg)}
+.flip-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px;border-radius:24px;background:var(--accent-soft);overflow:hidden}
+.flip-back{transform:rotateY(180deg);background:var(--surface);box-shadow:inset 0 0 0 2px var(--accent-soft)}
+.flip-face .word{font-size:1.45rem;font-weight:800;color:var(--accent-strong);line-height:1.35;overflow-wrap:anywhere}
+.flip-back .word{color:var(--text)}
+.flip-face .reading{color:var(--dim);line-height:1.45}
+.flip-face .hint{color:var(--dim);font-size:.78rem}
+.known-btn{width:100%;margin-top:8px;border-radius:999px;padding:9px 8px;background:var(--surface);color:var(--dim);font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px}
+.known-btn[aria-pressed="true"]{background:var(--green-soft);color:var(--green)}
+.known-btn .icon{width:16px;height:16px}
+.summary{background:var(--pink-soft);border-radius:24px;padding:19px;line-height:1.75}
+.summary h2{margin:0 0 7px;font-size:1.15rem}.summary p{margin:0}
+.summary .cheer{color:var(--pink);font-weight:800;margin-top:8px}
+.complete-banner{background:var(--gold-soft);border-radius:24px;padding:20px;text-align:center;margin-top:16px;line-height:1.65}
+.complete-banner .icon{width:37px;height:37px;color:var(--gold);margin:0 auto}
+.complete-banner b{display:block;font-size:1.13rem;margin-top:7px}
+.secondary{width:100%;border-radius:999px;padding:12px;background:var(--surface);color:var(--dim);font-weight:800;margin-top:10px}
+.muted-note{color:var(--dim);text-align:center;line-height:1.6;font-size:.9rem}
+@media(max-width:430px){
+  .wrap{padding-left:13px;padding-right:13px}
+  .stats{gap:8px}.stat{padding:13px 11px;min-height:112px}.stat .num{font-size:1.32rem}
+  .badge-grid{gap:6px}.badge-cell{padding:12px 5px}.badge-cell b{font-size:.72rem}
+  .flip-scene{height:168px}
+}
+@media(prefers-reduced-motion:reduce){
+  .flip-inner,.bar>i{transition:none}.primary:active{transform:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+var LEVELS=[
+{code:"N5",name:"入門生存日文",start:1,levelBadge:"N5 完課徽章",chapters:[
+["打招呼與自我介紹","はじめまして徽章"],["數字、時間與日期","時間達人徽章"],["家族與身邊的人","家族介紹徽章"],
+["日常生活與作息","日常會話徽章"],["餐廳點餐","餐廳點餐徽章"],["購物與價格","購物高手徽章"],
+["方向與地點","方向達人徽章"],["旅遊與交通","旅遊玩家徽章"],["興趣與休閒","興趣分享徽章"],
+["天氣與季節","天氣小達人徽章"],["過去式與回憶","過去式徽章"],["N5 總複習與日常會話","N5 總複習徽章"]]},
+{code:"N4",name:"初級進階",start:37,levelBadge:"N4 進階徽章",chapters:[
+["動詞て形與連接","て形連接徽章"],["ない形與禁止、義務","ない形徽章"],["可能形與能力","可能形徽章"],
+["比較與選擇","比較選擇徽章"],["願望、邀請與建議","邀約建議徽章"],["授受動詞 あげる／もらう／くれる","授受動詞徽章"],
+["必須、可以、不可以","許可義務徽章"],["條件句 と／ば／たら／なら","條件句徽章"],["傳聞與推測 そうだ／らしい","傳聞推測徽章"],
+["工作與學校生活","校園職場徽章"],["健康與身體","健康身體徽章"],["N4 總複習與日常會話","N4 總複習徽章"]]},
+{code:"N3",name:"中級",start:73,levelBadge:"N3 中級徽章",chapters:[
+["敬語入門 丁寧語與尊敬語","敬語入門徽章"],["被動形","被動形徽章"],["使役形與使役被動","使役形徽章"],
+["原因與理由 から／ので／ため","原因理由徽章"],["轉折與讓步 けど／のに／ても","轉折讓步徽章"],["條件進階 假設與反事實","假設條件徽章"],
+["抽象表達與程度","抽象表達徽章"],["新聞與社會議題","新聞社會徽章"],["工作郵件與會議日文","郵件會議徽章"],
+["文化、習慣與禮儀","文化禮儀徽章"],["閱讀與聽力技巧","閱讀聽力徽章"],["N3 總複習與模擬練習","N3 總複習徽章"]]},
+{code:"N2",name:"中高級",start:109,levelBadge:"N2 高級徽章",chapters:[
+["複雜句型與連接詞","複雜句型徽章"],["論述與意見表達","論述意見徽章"],["商務日文：會議與簡報","商務簡報徽章"],
+["學術與新聞閱讀","學術閱讀徽章"],["慣用句與成語","慣用成語徽章"],["敬語進階","敬語進階徽章"],
+["抽象概念與哲學性表達","抽象思辨徽章"],["社會議題討論","議題討論徽章"],["寫作：論說文與報告","論說寫作徽章"],
+["長篇閱讀理解","長篇閱讀徽章"],["聽力速讀與精聽","精聽速讀徽章"],["N2 總複習與模擬考","N2 總複習徽章"]]},
+{code:"N1",name:"高級",start:145,levelBadge:"N1 達人徽章",chapters:[
+["高階文法與古典表現","高階文法徽章"],["論文與學術報告","學術報告徽章"],["文學評論與賞析","文學賞析徽章"],
+["商務談判與交涉","談判交涉徽章"],["時事深度討論","時事深度徽章"],["慣用表現與語感細節","語感細節徽章"],
+["最高敬語與禮儀","最高敬語徽章"],["學術發表與辯論","發表辯論徽章"],["辯論與說服技巧","說服技巧徽章"],
+["長篇閱讀與批判思考","批判思考徽章"],["聽力精聽與速記","精聽速記徽章"],["N1 總複習與模擬考","N1 總複習徽章"]]}
+];
+var TOTAL=180;
+/* 每章內容：f=本章重點，s=情境，d=對話[說話者,日文,假名,羅馬拼音,中文,詞性解析]，v=單字[日文,假名,羅馬拼音,中文,詞性,說明] */
+var CONTENT=[];
+CONTENT.push(
+{f:"用「〜は〜です」介紹自己",s:"第一次見面，互相自我介紹。",d:[
+["A","はじめまして。私はユーニスです。","はじめまして。わたしはユーニスです。","Hajimemashite. Watashi wa Yūnisu desu.","初次見面，我是 Eunice。","私は|主詞;ユーニスです|片語"],
+["B","はじめまして。田中です。よろしくお願いします。","はじめまして。たなかです。よろしくおねがいします。","Hajimemashite. Tanaka desu. Yoroshiku onegai shimasu.","初次見面，我是田中。請多多指教。","田中です|片語;よろしくお願いします|片語"],
+["A","こちらこそ、よろしくお願いします。","こちらこそ、よろしくおねがいします。","Kochira koso, yoroshiku onegai shimasu.","我才是，請多多指教。","こちらこそ|片語;よろしくお願いします|片語"]],v:[
+["はじめまして","はじめまして","hajimemashite","初次見面","片語","第一次見面時說的招呼語。"],
+["私","わたし","watashi","我","主詞","「私は」表示「我是／我……」，は唸 wa。"],
+["名前","なまえ","namae","名字","受詞","問名字：お名前は何ですか。"],
+["よろしくお願いします","よろしくおねがいします","yoroshiku onegai shimasu","請多多指教","片語","自我介紹結尾的固定說法。"],
+["こちらこそ","こちらこそ","kochira koso","我才是","片語","回應對方的客氣話。"],
+["どうぞ","どうぞ","dōzo","請（用／坐）","副詞","遞東西或請人先行時使用。"]]},
+{f:"問時間與說日期",s:"確認現在幾點、約好明天見面。",d:[
+["A","すみません、今何時ですか。","すみません、いまなんじですか。","Sumimasen, ima nanji desu ka.","不好意思，現在幾點？","今|副詞;何時ですか|片語"],
+["B","今、3時です。明日も3時に会いましょう。","いま、さんじです。あしたもさんじにあいましょう。","Ima, sanji desu. Ashita mo sanji ni aimashō.","現在三點。明天也三點見吧。","今|副詞;3時です|片語;会いましょう|動詞"],
+["A","分かりました。明日3時ですね。","わかりました。あしたさんじですね。","Wakarimashita. Ashita sanji desu ne.","知道了，明天三點對吧。","明日|副詞;3時ですね|片語"]],v:[
+["今","いま","ima","現在","副詞","今何時ですか＝現在幾點？"],
+["何時","なんじ","nanji","幾點","片語","回答用「〜時です」。"],
+["今日","きょう","kyō","今天","副詞","注意唸法不是「こんにち」。"],
+["明日","あした","ashita","明天","副詞","也可以唸「あす」，日常多用あした。"],
+["毎日","まいにち","mainichi","每天","副詞","毎日日本語を勉強します。"],
+["〜分","〜ふん／〜ぷん","~fun / ~pun","〜分","片語","3分さんぷん、5分ごふん，唸法會變。"]]},
+{f:"介紹家人",s:"看著照片介紹自己的家人。",d:[
+["A","これは私の家族です。","これはわたしのかぞくです。","Kore wa watashi no kazoku desu.","這是我的家人。","私の家族|主詞;です|動詞"],
+["B","お父さんはどの人ですか。","おとうさんはどのひとですか。","Otōsan wa dono hito desu ka.","爸爸是哪一位？","お父さん|主詞;どの人ですか|片語"],
+["A","左の人です。母は右の人です。","ひだりのひとです。はははみぎのひとです。","Hidari no hito desu. Haha wa migi no hito desu.","左邊那位。媽媽是右邊那位。","母|主詞;右の人です|片語"]],v:[
+["家族","かぞく","kazoku","家人、家族","受詞","私の家族＝我的家人。"],
+["父","ちち","chichi","（自己的）爸爸","主詞","稱呼別人的爸爸用お父さん。"],
+["母","はは","haha","（自己的）媽媽","主詞","稱呼別人的媽媽用お母さん。"],
+["兄","あに","ani","（自己的）哥哥","主詞","稱呼別人的哥哥用お兄さん。"],
+["姉","あね","ane","（自己的）姊姊","主詞","稱呼別人的姊姊用お姉さん。"],
+["弟","おとうと","otōto","弟弟","主詞","妹妹是妹（いもうと）。"]]},
+{f:"說每天的作息",s:"聊聊平常一天的生活。",d:[
+["A","毎日何時に起きますか。","まいにちなんじにおきますか。","Mainichi nanji ni okimasu ka.","你每天幾點起床？","毎日|副詞;起きますか|動詞"],
+["B","7時に起きて、朝ごはんを食べます。","しちじにおきて、あさごはんをたべます。","Shichiji ni okite, asagohan o tabemasu.","七點起床，吃早餐。","朝ごはん|受詞;食べます|動詞"],
+["A","夜は11時に寝ますか。","よるはじゅういちじにねますか。","Yoru wa jūichiji ni nemasu ka.","晚上十一點睡嗎？","夜|副詞;寝ますか|動詞"]],v:[
+["起きる","おきる","okiru","起床","動詞","7時に起きます。"],
+["寝る","ねる","neru","睡覺","動詞","11時に寝ます。"],
+["食べる","たべる","taberu","吃","動詞","朝ごはんを食べます。"],
+["飲む","のむ","nomu","喝","動詞","水を飲みます。"],
+["朝ごはん","あさごはん","asagohan","早餐","受詞","午餐昼ごはん、晚餐晩ごはん。"],
+["仕事","しごと","shigoto","工作","受詞","仕事をします＝工作。"]]},
+{f:"在餐廳點餐",s:"在餐廳看菜單、點餐、結帳。",d:[
+["店員","いらっしゃいませ。ご注文は？","いらっしゃいませ。ごちゅうもんは？","Irasshaimase. Gochūmon wa?","歡迎光臨。要點什麼？","ご注文|主詞"],
+["客","おすすめは何ですか。これをください。","おすすめはなんですか。これをください。","Osusume wa nan desu ka. Kore o kudasai.","推薦的是什麼？請給我這個。","おすすめ|主詞;これ|受詞;ください|動詞"],
+["客","すみません、お会計をお願いします。","すみません、おかいけいをおねがいします。","Sumimasen, okaikei o onegai shimasu.","不好意思，請結帳。","お会計|受詞;お願いします|動詞"]],v:[
+["メニュー","めにゅー","menyū","菜單","受詞","メニューを見ます。"],
+["注文","ちゅうもん","chūmon","點餐、訂單","受詞","注文します＝點餐。"],
+["ください","ください","kudasai","請給我","動詞","これをください＝請給我這個。"],
+["水","みず","mizu","水","受詞","お水をください。"],
+["おすすめ","おすすめ","osusume","推薦","主詞","おすすめは何ですか。"],
+["お会計","おかいけい","okaikei","結帳","受詞","お会計をお願いします。"]]},
+{f:"問價格與買東西",s:"在店裡問價錢、決定買不買。",d:[
+["客","すみません、これはいくらですか。","すみません、これはいくらですか。","Sumimasen, kore wa ikura desu ka.","不好意思，這個多少錢？","これ|主詞;いくらですか|片語"],
+["店員","3,000円です。","さんぜんえんです。","Sanzen en desu.","三千日圓。","3,000円です|片語"],
+["客","少し高いですね。でも、これを買います。","すこしたかいですね。でも、これをかいます。","Sukoshi takai desu ne. Demo, kore o kaimasu.","有點貴呢。不過，我買這個。","高い|形容詞;これ|受詞;買います|動詞"]],v:[
+["いくら","いくら","ikura","多少錢","片語","これはいくらですか。"],
+["高い","たかい","takai","貴的、高的","形容詞","少し高い＝有點貴。"],
+["安い","やすい","yasui","便宜的","形容詞","この店は安いです。"],
+["これ","これ","kore","這個","主詞","那個是それ、遠的那個是あれ。"],
+["買う","かう","kau","買","動詞","これを買います。"],
+["店","みせ","mise","店","受詞","この店＝這家店。"]]},
+{f:"問路與指方向",s:"在路上問車站怎麼走。",d:[
+["A","すみません、駅はどこですか。","すみません、えきはどこですか。","Sumimasen, eki wa doko desu ka.","不好意思，車站在哪裡？","駅|主詞;どこですか|片語"],
+["B","まっすぐ行って、右です。駅は近くです。","まっすぐいって、みぎです。えきはちかくです。","Massugu itte, migi desu. Eki wa chikaku desu.","直走，然後右邊。車站很近。","まっすぐ|副詞;右|片語;近く|片語"],
+["A","ありがとうございます。","ありがとうございます。","Arigatō gozaimasu.","謝謝。","ありがとうございます|片語"]],v:[
+["駅","えき","eki","車站","主詞","駅はどこですか。"],
+["右","みぎ","migi","右邊","片語","右です／右に曲がります。"],
+["左","ひだり","hidari","左邊","片語","左に曲がります＝向左轉。"],
+["まっすぐ","まっすぐ","massugu","直直地","副詞","まっすぐ行きます。"],
+["近く","ちかく","chikaku","附近、近","片語","駅は近くです。"],
+["遠い","とおい","tōi","遠的","形容詞","ここから遠いです。"]]},
+{f:"搭車去旅行",s:"買車票、搭電車出發。",d:[
+["A","電車で京都へ行きます。","でんしゃできょうとへいきます。","Densha de Kyōto e ikimasu.","搭電車去京都。","電車|片語;京都|受詞;行きます|動詞"],
+["B","切符はもう買いましたか。","きっぷはもうかいましたか。","Kippu wa mō kaimashita ka.","車票買了嗎？","切符|主詞;買いましたか|動詞"],
+["A","はい。明日、バスで帰ります。","はい。あした、ばすでかえります。","Hai. Ashita, basu de kaerimasu.","買了。明天搭巴士回來。","明日|副詞;バス|片語;帰ります|動詞"]],v:[
+["電車","でんしゃ","densha","電車","片語","電車で行きます，で表示交通方式。"],
+["バス","ばす","basu","巴士","片語","バスで帰ります。"],
+["切符","きっぷ","kippu","車票","受詞","切符を買います。"],
+["行く","いく","iku","去","動詞","京都へ行きます。"],
+["来る","くる","kuru","來","動詞","友達が来ます。"],
+["帰る","かえる","kaeru","回去、回家","動詞","家へ帰ります。"]]},
+{f:"聊興趣與喜好",s:"互相分享興趣。",d:[
+["A","趣味は何ですか。","しゅみはなんですか。","Shumi wa nan desu ka.","你的興趣是什麼？","趣味|主詞;何ですか|片語"],
+["B","音楽が好きです。映画もよく見ます。","おんがくがすきです。えいがもよくみます。","Ongaku ga suki desu. Eiga mo yoku mimasu.","我喜歡音樂，也常看電影。","音楽|主詞;好きです|形容詞;映画|受詞"],
+["A","私は本を読むのが好きです。","わたしはほんをよむのがすきです。","Watashi wa hon o yomu no ga suki desu.","我喜歡看書。","私|主詞;本|受詞;読む|動詞"]],v:[
+["趣味","しゅみ","shumi","興趣","主詞","趣味は何ですか。"],
+["音楽","おんがく","ongaku","音樂","主詞","音楽が好きです。"],
+["映画","えいが","eiga","電影","受詞","映画を見ます。"],
+["読む","よむ","yomu","讀、看（書）","動詞","本を読みます。"],
+["好き","すき","suki","喜歡","形容詞","〜が好きです。"],
+["上手","じょうず","jōzu","擅長","形容詞","歌が上手です＝很會唱歌。"]]},
+{f:"聊天氣與季節",s:"出門前確認今天的天氣。",d:[
+["A","今日の天気はどうですか。","きょうのてんきはどうですか。","Kyō no tenki wa dō desu ka.","今天天氣怎麼樣？","今日の天気|主詞;どうですか|片語"],
+["B","晴れです。でも、少し暑いです。","はれです。でも、すこしあついです。","Hare desu. Demo, sukoshi atsui desu.","晴天，不過有點熱。","晴れです|片語;暑い|形容詞"],
+["A","明日は雨らしいですよ。","あしたはあめらしいですよ。","Ashita wa ame rashii desu yo.","聽說明天會下雨喔。","明日|副詞;雨らしいです|片語"]],v:[
+["天気","てんき","tenki","天氣","主詞","天気はどうですか。"],
+["雨","あめ","ame","雨","主詞","雨が降ります＝下雨。"],
+["晴れ","はれ","hare","晴天","片語","今日は晴れです。"],
+["暑い","あつい","atsui","熱的（天氣）","形容詞","今日は暑いです。"],
+["寒い","さむい","samui","冷的（天氣）","形容詞","冬は寒いです。"],
+["季節","きせつ","kisetsu","季節","主詞","春・夏・秋・冬。"]]},
+{f:"用過去式聊回憶",s:"聊上週末做了什麼。",d:[
+["A","昨日、どこへ行きましたか。","きのう、どこへいきましたか。","Kinō, doko e ikimashita ka.","你昨天去哪裡了？","昨日|副詞;行きましたか|動詞"],
+["B","海へ行きました。とても楽しかったです。","うみへいきました。とてもたのしかったです。","Umi e ikimashita. Totemo tanoshikatta desu.","去了海邊，非常開心。","海|受詞;行きました|動詞;楽しかった|形容詞"],
+["A","写真を見せてください。","しゃしんをみせてください。","Shashin o misete kudasai.","請給我看照片。","写真|受詞;見せてください|動詞"]],v:[
+["昨日","きのう","kinō","昨天","副詞","昨日行きました。"],
+["先週","せんしゅう","senshū","上週","副詞","先週は忙しかったです。"],
+["〜ました","〜ました","~mashita","（過去式）做了〜","動詞","行きます→行きました。"],
+["〜かった","〜かった","~katta","（形容詞過去式）很〜","形容詞","楽しい→楽しかった。"],
+["思い出","おもいで","omoide","回憶","受詞","いい思い出です。"],
+["写真","しゃしん","shashin","照片","受詞","写真を撮ります＝拍照。"]]},
+{f:"N5 日常會話總複習",s:"把學過的句子串起來聊一天。",d:[
+["A","もう一度、ゆっくり話してください。","もういちど、ゆっくりはなしてください。","Mō ichido, yukkuri hanashite kudasai.","請再說一次，慢慢說。","もう一度|副詞;ゆっくり|副詞;話してください|動詞"],
+["B","はい。質問がありますか。","はい。しつもんがありますか。","Hai. Shitsumon ga arimasu ka.","好，有問題嗎？","質問|主詞;ありますか|動詞"],
+["A","大丈夫です。会話の練習は楽しいです。","だいじょうぶです。かいわのれんしゅうはたのしいです。","Daijōbu desu. Kaiwa no renshū wa tanoshii desu.","沒問題。會話練習很有趣。","会話の練習|主詞;楽しい|形容詞"]],v:[
+["会話","かいわ","kaiwa","會話","主詞","会話の練習をします。"],
+["練習","れんしゅう","renshū","練習","受詞","毎日練習します。"],
+["質問","しつもん","shitsumon","問題、提問","主詞","質問があります。"],
+["答え","こたえ","kotae","答案、回答","受詞","答えを言います。"],
+["もう一度","もういちど","mō ichido","再一次","副詞","もう一度お願いします。"],
+["ゆっくり","ゆっくり","yukkuri","慢慢地","副詞","ゆっくり話してください。"]]}
+);
+CONTENT.push(
+{f:"用て形連接動作、請求與進行中",s:"請朋友等一下、幫忙拿東西。",d:[
+["A","ちょっと待ってください。荷物を持っています。","ちょっとまってください。にもつをもっています。","Chotto matte kudasai. Nimotsu o motte imasu.","請等一下，我正拿著行李。","待ってください|動詞;荷物|受詞;持っています|動詞"],
+["B","手伝いましょうか。","てつだいましょうか。","Tetsudaimashō ka.","要我幫忙嗎？","手伝いましょうか|動詞"],
+["A","ありがとう。家に帰ってから、電話します。","ありがとう。いえにかえってから、でんわします。","Arigatō. Ie ni kaette kara, denwa shimasu.","謝謝。回家之後我打電話給你。","帰ってから|片語;電話します|動詞"]],v:[
+["〜てください","〜てください","~te kudasai","請〜","動詞","待ってください＝請等一下。"],
+["〜ています","〜ています","~te imasu","正在〜／保持〜狀態","動詞","持っています＝正拿著。"],
+["〜てから","〜てから","~te kara","〜之後","片語","帰ってから電話します。"],
+["手伝う","てつだう","tetsudau","幫忙","動詞","手伝ってください。"],
+["待つ","まつ","matsu","等待","動詞","ちょっと待ってください。"],
+["荷物","にもつ","nimotsu","行李、東西","受詞","荷物を持ちます。"]]},
+{f:"用ない形說禁止與義務",s:"在圖書館提醒注意事項。",d:[
+["A","ここで写真を撮らないでください。","ここでしゃしんをとらないでください。","Koko de shashin o toranaide kudasai.","請不要在這裡拍照。","写真|受詞;撮らないでください|動詞"],
+["B","すみません。忘れていました。","すみません。わすれていました。","Sumimasen. Wasurete imashita.","不好意思，我忘了。","忘れていました|動詞"],
+["A","本は今日返さなければなりません。","ほんはきょうかえさなければなりません。","Hon wa kyō kaesanakereba narimasen.","書今天必須歸還。","本|主詞;返さなければなりません|動詞"]],v:[
+["〜ない","〜ない","~nai","不〜（否定）","動詞","撮る→撮らない。"],
+["〜ないでください","〜ないでください","~naide kudasai","請不要〜","動詞","触らないでください。"],
+["〜なければなりません","〜なければなりません","~nakereba narimasen","必須〜","片語","返さなければなりません。"],
+["禁止","きんし","kinshi","禁止","受詞","撮影禁止＝禁止拍照。"],
+["忘れる","わすれる","wasureru","忘記","動詞","忘れていました。"],
+["触る","さわる","sawaru","碰、摸","動詞","触らないでください。"]]},
+{f:"說自己會做什麼",s:"聊會不會說日文、游泳。",d:[
+["A","日本語を話すことができますか。","にほんごをはなすことができますか。","Nihongo o hanasu koto ga dekimasu ka.","你會說日文嗎？","日本語|受詞;話すことができますか|動詞"],
+["B","少し話せます。泳ぐこともできます。","すこしはなせます。およぐこともできます。","Sukoshi hanasemasu. Oyogu koto mo dekimasu.","會說一點，也會游泳。","話せます|動詞;泳ぐこと|受詞;できます|動詞"],
+["A","すごいですね。私は運転できません。","すごいですね。わたしはうんてんできません。","Sugoi desu ne. Watashi wa unten dekimasen.","好厲害。我不會開車。","私|主詞;運転できません|動詞"]],v:[
+["〜ことができる","〜ことができる","~koto ga dekiru","能夠〜","片語","話すことができます。"],
+["話せる","はなせる","hanaseru","能說","動詞","話す的可能形。"],
+["泳げる","およげる","oyogeru","能游泳","動詞","泳ぐ的可能形。"],
+["運転","うんてん","unten","開車、駕駛","受詞","運転できます／できません。"],
+["できる","できる","dekiru","能、會","動詞","日本語ができます。"],
+["少し","すこし","sukoshi","一點點","副詞","少し話せます。"]]},
+{f:"比較兩者、選出第一",s:"比較兩家店、選喜歡的。",d:[
+["A","この店とあの店、どちらが安いですか。","このみせとあのみせ、どちらがやすいですか。","Kono mise to ano mise, dochira ga yasui desu ka.","這家店和那家店，哪家比較便宜？","どちら|主詞;安い|形容詞"],
+["B","あの店のほうが安いです。でも、味は同じです。","あのみせのほうがやすいです。でも、あじはおなじです。","Ano mise no hō ga yasui desu. Demo, aji wa onaji desu.","那家比較便宜，不過味道一樣。","あの店のほう|主詞;安い|形容詞;同じ|形容詞"],
+["A","じゃあ、一番近い店に行きましょう。","じゃあ、いちばんちかいみせにいきましょう。","Jā, ichiban chikai mise ni ikimashō.","那去最近的那家吧。","一番近い店|受詞;行きましょう|動詞"]],v:[
+["〜より","〜より","~yori","比〜","片語","昨日より暑い＝比昨天熱。"],
+["〜のほうが","〜のほうが","~no hō ga","〜比較……","片語","あの店のほうが安い。"],
+["一番","いちばん","ichiban","最、第一","副詞","一番近い＝最近的。"],
+["どちら","どちら","dochira","哪一個（兩者）","主詞","どちらが安いですか。"],
+["同じ","おなじ","onaji","相同","形容詞","味は同じです。"],
+["違う","ちがう","chigau","不同、不對","動詞","色が違います。"]]},
+{f:"說願望、邀請與建議",s:"約朋友週末一起出去。",d:[
+["A","週末、映画を見に行きませんか。","しゅうまつ、えいがをみにいきませんか。","Shūmatsu, eiga o mi ni ikimasen ka.","週末要不要去看電影？","週末|副詞;映画|受詞;行きませんか|動詞"],
+["B","いいですね。新しい映画が見たいです。","いいですね。あたらしいえいががみたいです。","Ii desu ne. Atarashii eiga ga mitai desu.","好啊，我想看新電影。","新しい映画|主詞;見たいです|動詞"],
+["A","じゃあ、土曜日にしましょう。","じゃあ、どようびにしましょう。","Jā, doyōbi ni shimashō.","那就決定星期六吧。","土曜日|片語;しましょう|動詞"]],v:[
+["〜たい","〜たい","~tai","想〜","動詞","映画が見たいです。"],
+["〜ましょう","〜ましょう","~mashō","一起〜吧","動詞","行きましょう。"],
+["〜ませんか","〜ませんか","~masen ka","要不要〜（邀請）","動詞","行きませんか。"],
+["〜たらどうですか","〜たらどうですか","~tara dō desu ka","〜如何呢（建議）","片語","休んだらどうですか。"],
+["欲しい","ほしい","hoshii","想要（東西）","形容詞","新しい本が欲しいです。"],
+["誘う","さそう","sasō","邀請","動詞","友達を誘います。"]]},
+{f:"分清あげる・もらう・くれる",s:"生日收到朋友的禮物。",d:[
+["A","誕生日に友達がプレゼントをくれました。","たんじょうびにともだちがぷれぜんとをくれました。","Tanjōbi ni tomodachi ga purezento o kuremashita.","生日時朋友送我禮物。","友達|主詞;プレゼント|受詞;くれました|動詞"],
+["B","いいですね。何をもらいましたか。","いいですね。なにをもらいましたか。","Ii desu ne. Nani o moraimashita ka.","真好，你收到什麼？","何|受詞;もらいましたか|動詞"],
+["A","本をもらいました。私もお礼をあげます。","ほんをもらいました。わたしもおれいをあげます。","Hon o moraimashita. Watashi mo orei o agemasu.","收到一本書。我也要回送謝禮。","本|受詞;もらいました|動詞;あげます|動詞"]],v:[
+["あげる","あげる","ageru","給（別人）","動詞","友達にプレゼントをあげます。"],
+["もらう","もらう","morau","收到、得到","動詞","本をもらいました。"],
+["くれる","くれる","kureru","（別人）給我","動詞","友達がくれました。"],
+["プレゼント","ぷれぜんと","purezento","禮物","受詞","プレゼントをあげます。"],
+["教える","おしえる","oshieru","教、告訴","動詞","日本語を教えてもらいました。"],
+["手伝ってもらう","てつだってもらう","tetsudatte morau","請人幫忙（得到幫助）","動詞","友達に手伝ってもらいました。"]]},
+{f:"說必須、可以與不可以",s:"確認公司或學校的規則。",d:[
+["A","ここで食べてもいいですか。","ここでたべてもいいですか。","Koko de tabete mo ii desu ka.","可以在這裡吃東西嗎？","食べてもいいですか|片語"],
+["B","すみません、ここでは食べてはいけません。","すみません、ここではたべてはいけません。","Sumimasen, koko de wa tabete wa ikemasen.","不好意思，這裡不可以吃東西。","食べてはいけません|片語"],
+["A","分かりました。制服は着なくてもいいですか。","わかりました。せいふくはきなくてもいいですか。","Wakarimashita. Seifuku wa kinakute mo ii desu ka.","知道了。不穿制服也可以嗎？","制服|主詞;着なくてもいいですか|片語"]],v:[
+["〜なければなりません","〜なければなりません","~nakereba narimasen","必須〜","片語","9時に来なければなりません。"],
+["〜なくてもいい","〜なくてもいい","~nakute mo ii","不〜也可以","片語","着なくてもいいです。"],
+["〜てもいい","〜てもいい","~te mo ii","可以〜","片語","食べてもいいですか。"],
+["〜てはいけません","〜てはいけません","~te wa ikemasen","不可以〜","片語","食べてはいけません。"],
+["規則","きそく","kisoku","規則","受詞","規則を守ります。"],
+["許可","きょか","kyoka","許可","受詞","許可が必要です。"]]},
+{f:"用と・ば・たら・なら說條件",s:"聊下雨天的計畫。",d:[
+["A","雨が降ったら、家にいます。","あめがふったら、いえにいます。","Ame ga futtara, ie ni imasu.","如果下雨，我就待在家。","雨|主詞;降ったら|動詞;家にいます|片語"],
+["B","晴れれば、公園へ行きましょう。","はれれば、こうえんへいきましょう。","Harereba, kōen e ikimashō.","如果放晴，就去公園吧。","晴れれば|動詞;公園|受詞;行きましょう|動詞"],
+["A","春になると、桜が咲きますね。","はるになると、さくらがさきますね。","Haru ni naru to, sakura ga sakimasu ne.","一到春天，櫻花就開了呢。","春になると|片語;桜|主詞;咲きます|動詞"]],v:[
+["〜と","〜と","~to","一〜就〜（自然結果）","片語","春になると桜が咲きます。"],
+["〜ば","〜ば","~ba","如果〜就〜","片語","晴れれば行きましょう。"],
+["〜たら","〜たら","~tara","如果〜／〜之後","片語","雨が降ったら家にいます。"],
+["〜なら","〜なら","~nara","如果是〜的話","片語","行くなら、早く行きましょう。"],
+["場合","ばあい","bāi","情況、場合","片語","雨の場合は中止です。"],
+["桜","さくら","sakura","櫻花","主詞","桜が咲きます。"]]},
+{f:"轉述聽說與推測",s:"聊聽說的消息與天氣預報。",d:[
+["A","明日は雨だそうです。","あしたはあめだそうです。","Ashita wa ame da sō desu.","聽說明天會下雨。","明日|副詞;雨だそうです|片語"],
+["B","天気予報で言っていましたね。","てんきよほうでいっていましたね。","Tenki yohō de itte imashita ne.","天氣預報有說呢。","天気予報|片語;言っていました|動詞"],
+["A","あの店はおいしいらしいですよ。","あのみせはおいしいらしいですよ。","Ano mise wa oishii rashii desu yo.","聽說那家店很好吃喔。","あの店|主詞;おいしいらしいです|形容詞"]],v:[
+["〜そうです","〜そうです","~sō desu","聽說〜","片語","雨だそうです。"],
+["〜らしい","〜らしい","~rashii","好像〜、聽說〜","片語","おいしいらしいです。"],
+["〜ようだ","〜ようだ","~yō da","似乎〜","片語","疲れているようです。"],
+["〜みたいだ","〜みたいだ","~mitai da","好像〜（口語）","片語","雨みたいです。"],
+["噂","うわさ","uwasa","傳聞、謠言","主詞","噂を聞きました。"],
+["天気予報","てんきよほう","tenki yohō","天氣預報","受詞","天気予報を見ます。"]]},
+{f:"聊工作與學校生活",s:"下班後聊今天的忙碌。",d:[
+["A","今日は会議が多くて、忙しかったです。","きょうはかいぎがおおくて、いそがしかったです。","Kyō wa kaigi ga ōkute, isogashikatta desu.","今天會議很多，很忙。","会議|主詞;忙しかった|形容詞"],
+["B","残業しましたか。","ざんぎょうしましたか。","Zangyō shimashita ka.","你加班了嗎？","残業しましたか|動詞"],
+["A","少ししました。明日は試験の勉強をします。","すこししました。あしたはしけんのべんきょうをします。","Sukoshi shimashita. Ashita wa shiken no benkyō o shimasu.","加了一點。明天要準備考試。","少し|副詞;勉強|受詞;します|動詞"]],v:[
+["会社","かいしゃ","kaisha","公司","受詞","会社へ行きます。"],
+["会議","かいぎ","kaigi","會議","主詞","会議があります。"],
+["宿題","しゅくだい","shukudai","作業","受詞","宿題をします。"],
+["試験","しけん","shiken","考試","受詞","試験を受けます。"],
+["忙しい","いそがしい","isogashii","忙的","形容詞","今日は忙しいです。"],
+["残業","ざんぎょう","zangyō","加班","受詞","残業しました。"]]},
+{f:"說身體狀況",s:"身體不舒服，去看醫生。",d:[
+["A","どうしましたか。","どうしましたか。","Dō shimashita ka.","你怎麼了？","どうしましたか|片語"],
+["B","熱があって、頭が痛いです。","ねつがあって、あたまがいたいです。","Netsu ga atte, atama ga itai desu.","我發燒，頭很痛。","熱|主詞;頭|主詞;痛い|形容詞"],
+["A","薬を飲んで、ゆっくり休んでください。","くすりをのんで、ゆっくりやすんでください。","Kusuri o nonde, yukkuri yasunde kudasai.","請吃藥，好好休息。","薬|受詞;飲んで|動詞;休んでください|動詞"]],v:[
+["病院","びょういん","byōin","醫院","受詞","病院へ行きます。"],
+["熱","ねつ","netsu","發燒、熱度","主詞","熱があります。"],
+["痛い","いたい","itai","痛的","形容詞","頭が痛いです。"],
+["薬","くすり","kusuri","藥","受詞","薬を飲みます。"],
+["休む","やすむ","yasumu","休息、請假","動詞","ゆっくり休んでください。"],
+["気をつける","きをつける","ki o tsukeru","小心、注意","動詞","体に気をつけてください。"]]},
+{f:"N4 句型總複習",s:"複習後互相鼓勵。",d:[
+["A","文法の復習をしました。間違いが少なくなりました。","ぶんぽうのふくしゅうをしました。まちがいがすくなくなりました。","Bunpō no fukushū o shimashita. Machigai ga sukunaku narimashita.","複習了文法，錯誤變少了。","復習|受詞;間違い|主詞;少なくなりました|片語"],
+["B","すごいですね。自信がつきましたね。","すごいですね。じしんがつきましたね。","Sugoi desu ne. Jishin ga tsukimashita ne.","好厲害，變得有自信了呢。","自信|主詞;つきました|動詞"],
+["A","これからも会話を練習します。","これからもかいわをれんしゅうします。","Kore kara mo kaiwa o renshū shimasu.","今後也會練習會話。","会話|受詞;練習します|動詞"]],v:[
+["文法","ぶんぽう","bunpō","文法","受詞","文法を勉強します。"],
+["復習","ふくしゅう","fukushū","複習","受詞","復習をします。"],
+["間違い","まちがい","machigai","錯誤","主詞","間違いを直します。"],
+["直す","なおす","naosu","修正、修理","動詞","間違いを直します。"],
+["自信","じしん","jishin","自信","主詞","自信がつきます。"],
+["会話","かいわ","kaiwa","會話","受詞","会話を練習します。"]]}
+);
+CONTENT.push(
+{f:"尊敬語與謙讓語的對應",s:"在公司接待客人。",d:[
+["受付","部長はいらっしゃいますか。","ぶちょうはいらっしゃいますか。","Buchō wa irasshaimasu ka.","部長在嗎？","部長|主詞;いらっしゃいますか|動詞"],
+["社員","はい、資料をご覧になっています。","はい、しりょうをごらんになっています。","Hai, shiryō o goran ni natte imasu.","在的，正在看資料。","資料|受詞;ご覧になっています|動詞"],
+["受付","では、私がご案内いたします。","では、わたしがごあんないいたします。","Dewa, watashi ga goannai itashimasu.","那麼由我來帶路。","私|主詞;ご案内いたします|動詞"]],v:[
+["いらっしゃる","いらっしゃる","irassharu","在／來／去（尊敬語）","動詞","部長はいらっしゃいます。"],
+["おっしゃる","おっしゃる","ossharu","說（尊敬語）","動詞","先生がおっしゃいました。"],
+["ご覧になる","ごらんになる","goran ni naru","看（尊敬語）","動詞","資料をご覧ください。"],
+["いたす","いたす","itasu","做（謙讓語）","動詞","ご案内いたします。"],
+["参る","まいる","mairu","去／來（謙讓語）","動詞","明日、そちらへ参ります。"],
+["拝見する","はいけんする","haiken suru","看（謙讓語）","動詞","資料を拝見しました。"]]},
+{f:"用被動形說受到的影響",s:"聊被稱讚、被偷東西的經驗。",d:[
+["A","先生に褒められました。","せんせいにほめられました。","Sensei ni homeraremashita.","我被老師稱讚了。","先生に|片語;褒められました|動詞"],
+["B","よかったですね。この本は多くの人に読まれています。","よかったですね。このほんはおおくのひとによまれています。","Yokatta desu ne. Kono hon wa ōku no hito ni yomarete imasu.","太好了。這本書被很多人閱讀。","この本|主詞;読まれています|動詞"],
+["A","昨日、かばんを盗まれて困りました。","きのう、かばんをぬすまれてこまりました。","Kinō, kaban o nusumarete komarimashita.","昨天包包被偷，很傷腦筋。","かばん|受詞;盗まれて|動詞;困りました|動詞"]],v:[
+["〜られる","〜られる","~rareru","被〜（被動形）","動詞","褒められる、読まれる。"],
+["褒められる","ほめられる","homerareru","被稱讚","動詞","先生に褒められました。"],
+["盗まれる","ぬすまれる","nusumareru","被偷","動詞","かばんを盗まれました。"],
+["作られる","つくられる","tsukurareru","被製造","動詞","日本で作られています。"],
+["知られている","しられている","shirarete iru","廣為人知","片語","世界で知られています。"],
+["影響を受ける","えいきょうをうける","eikyō o ukeru","受到影響","動詞","天気の影響を受けます。"]]},
+{f:"用使役形說讓／叫別人做",s:"老師讓學生練習、請求許可。",d:[
+["先生","学生に会話を練習させます。","がくせいにかいわをれんしゅうさせます。","Gakusei ni kaiwa o renshū sasemasu.","讓學生練習會話。","学生に|片語;会話|受詞;練習させます|動詞"],
+["学生","すみません、少し休ませてください。","すみません、すこしやすませてください。","Sumimasen, sukoshi yasumasete kudasai.","不好意思，請讓我休息一下。","少し|副詞;休ませてください|動詞"],
+["先生","いいですよ。無理をさせたくありません。","いいですよ。むりをさせたくありません。","Ii desu yo. Muri o sasetaku arimasen.","好，我不想讓你勉強。","無理|受詞;させたくありません|動詞"]],v:[
+["〜させる","〜させる","~saseru","讓／叫〜做（使役形）","動詞","練習させます。"],
+["手伝わせる","てつだわせる","tetsudawaseru","叫人幫忙","動詞","弟に手伝わせます。"],
+["待たせる","またせる","mataseru","讓人等待","動詞","待たせてすみません。"],
+["行かせる","いかせる","ikaseru","讓人去","動詞","子供を行かせます。"],
+["〜させてください","〜させてください","~sasete kudasai","請讓我〜","片語","休ませてください。"],
+["無理をさせる","むりをさせる","muri o saseru","讓人勉強／硬撐","動詞","無理をさせないでください。"]]},
+{f:"分清から・ので・ため與おかげ／せい",s:"說明遲到與成功的原因。",d:[
+["A","電車が遅れたので、遅刻しました。","でんしゃがおくれたので、ちこくしました。","Densha ga okureta node, chikoku shimashita.","因為電車誤點，所以遲到了。","電車|主詞;遅れたので|片語;遅刻しました|動詞"],
+["B","雨のため、試合は中止になりました。","あめのため、しあいはちゅうしになりました。","Ame no tame, shiai wa chūshi ni narimashita.","因為下雨，比賽取消了。","雨のため|片語;試合|主詞;中止になりました|片語"],
+["A","先生のおかげで、合格できました。","せんせいのおかげで、ごうかくできました。","Sensei no okage de, gōkaku dekimashita.","多虧老師，我合格了。","先生のおかげで|片語;合格できました|動詞"]],v:[
+["〜から","〜から","~kara","因為〜（主觀理由）","片語","忙しいから行きません。"],
+["〜ので","〜ので","~node","因為〜（客觀、禮貌）","片語","電車が遅れたので遅刻しました。"],
+["〜ため","〜ため","~tame","因為〜／為了〜","片語","雨のため中止です。"],
+["〜おかげで","〜おかげで","~okage de","多虧〜","片語","先生のおかげで合格しました。"],
+["〜せいで","〜せいで","~sei de","都怪〜（負面）","片語","雨のせいで遅れました。"],
+["理由","りゆう","riyū","理由","受詞","理由を説明します。"]]},
+{f:"用けど・のに・ても說轉折",s:"聊期待落空與堅持。",d:[
+["A","勉強したのに、試験は難しかったです。","べんきょうしたのに、しけんはむずかしかったです。","Benkyō shita noni, shiken wa muzukashikatta desu.","明明讀了書，考試還是很難。","勉強したのに|片語;試験|主詞;難しかった|形容詞"],
+["B","残念でしたね。でも、諦めないでください。","ざんねんでしたね。でも、あきらめないでください。","Zannen deshita ne. Demo, akiramenaide kudasai.","真可惜，不過請不要放棄。","残念でした|形容詞;諦めないでください|動詞"],
+["A","雨が降っても、試合は行われます。","あめがふっても、しあいはおこなわれます。","Ame ga futte mo, shiai wa okonawaremasu.","即使下雨，比賽也會舉行。","雨|主詞;降っても|動詞;試合|主詞"]],v:[
+["〜けど","〜けど","~kedo","雖然〜但是","片語","高いけど買います。"],
+["〜のに","〜のに","~noni","明明〜卻（遺憾）","片語","勉強したのに難しかった。"],
+["〜ても","〜ても","~te mo","即使〜也","片語","雨が降っても行きます。"],
+["しかし","しかし","shikashi","但是（書面）","片語","しかし、問題があります。"],
+["それでも","それでも","sore demo","即使如此仍然","片語","それでも諦めません。"],
+["残念","ざんねん","zannen","可惜、遺憾","形容詞","残念でしたね。"]]},
+{f:"假設與反事實的說法",s:"想像如果有時間會做什麼。",d:[
+["A","もし時間があれば、旅行したいです。","もしじかんがあれば、りょこうしたいです。","Moshi jikan ga areba, ryokō shitai desu.","如果有時間，我想去旅行。","もし|副詞;時間|主詞;旅行したいです|動詞"],
+["B","たとえ雨でも、出発しましょう。","たとえあめでも、しゅっぱつしましょう。","Tatoe ame demo, shuppatsu shimashō.","即使下雨，也出發吧。","たとえ雨でも|片語;出発しましょう|動詞"],
+["A","早く出れば、間に合ったのに。","はやくでれば、まにあったのに。","Hayaku dereba, ma ni atta noni.","要是早點出門就趕上了。","早く|副詞;出れば|動詞;間に合ったのに|片語"]],v:[
+["もし〜たら／ば","もし〜たら／ば","moshi ~tara/ba","如果〜的話","片語","もし時間があれば。"],
+["〜ば〜ほど","〜ば〜ほど","~ba ~hodo","越〜越〜","片語","練習すればするほど上手になります。"],
+["たとえ〜ても","たとえ〜ても","tatoe ~te mo","即使〜也","片語","たとえ雨でも行きます。"],
+["仮に","かりに","kari ni","假設、假如","副詞","仮に失敗しても諦めません。"],
+["間に合う","まにあう","ma ni au","趕上、來得及","動詞","電車に間に合いました。"],
+["反対に","はんたいに","hantai ni","相反地","副詞","反対に、時間が増えました。"]]},
+{f:"說程度與變化",s:"聊日文進步的程度。",d:[
+["A","日本語がかなり話せるようになりました。","にほんごがかなりはなせるようになりました。","Nihongo ga kanari hanaseru yō ni narimashita.","日文變得相當能說了。","日本語|主詞;かなり|副詞;話せるようになりました|片語"],
+["B","練習すればするほど、上手になりますね。","れんしゅうすればするほど、じょうずになりますね。","Renshū sureba suru hodo, jōzu ni narimasu ne.","越練習越厲害呢。","練習すればするほど|片語;上手になります|片語"],
+["A","最近、ますます楽しくなってきました。","さいきん、ますますたのしくなってきました。","Saikin, masumasu tanoshiku natte kimashita.","最近變得越來越有趣了。","最近|副詞;ますます|副詞;楽しくなってきました|片語"]],v:[
+["程度","ていど","teido","程度","受詞","どの程度話せますか。"],
+["かなり","かなり","kanari","相當","副詞","かなり話せます。"],
+["ずいぶん","ずいぶん","zuibun","非常、相當","副詞","ずいぶん上手になりました。"],
+["ますます","ますます","masumasu","越來越","副詞","ますます楽しいです。"],
+["〜ほど","〜ほど","~hodo","到〜的程度","片語","泣くほど嬉しいです。"],
+["〜くらい","〜くらい","~kurai","大約、程度","片語","1時間くらいかかります。"]]},
+{f:"讀新聞、聊社會議題",s:"看新聞討論人口變化。",d:[
+["A","最近、人口が減っているそうです。","さいきん、じんこうがへっているそうです。","Saikin, jinkō ga hette iru sō desu.","聽說最近人口在減少。","最近|副詞;人口|主詞;減っているそうです|動詞"],
+["B","調査の結果が発表されましたね。","ちょうさのけっかがはっぴょうされましたね。","Chōsa no kekka ga happyō saremashita ne.","調查結果公布了呢。","調査の結果|主詞;発表されました|動詞"],
+["A","社会の問題として考える必要があります。","しゃかいのもんだいとしてかんがえるひつようがあります。","Shakai no mondai to shite kangaeru hitsuyō ga arimasu.","有必要把它當作社會問題來思考。","社会の問題|片語;考える必要があります|片語"]],v:[
+["社会","しゃかい","shakai","社會","受詞","社会の問題。"],
+["問題","もんだい","mondai","問題","主詞","問題があります。"],
+["増える","ふえる","fueru","增加","動詞","人口が増えます。"],
+["減る","へる","heru","減少","動詞","人口が減ります。"],
+["調査","ちょうさ","chōsa","調查","受詞","調査を行います。"],
+["発表","はっぴょう","happyō","發表、公布","受詞","結果を発表します。"]]},
+{f:"工作郵件與會議用語",s:"寫郵件確認日程。",d:[
+["A","お世話になっております。日程をご確認ください。","おせわになっております。にっていをごかくにんください。","Osewa ni natte orimasu. Nittei o gokakunin kudasai.","承蒙照顧。請確認日程。","お世話になっております|片語;日程|受詞;ご確認ください|動詞"],
+["B","資料を添付しました。ご連絡をお待ちしています。","しりょうをてんぷしました。ごれんらくをおまちしています。","Shiryō o tenpu shimashita. Gorenraku o omachi shite imasu.","已附上資料，靜候您的聯絡。","資料|受詞;添付しました|動詞;ご連絡|受詞"],
+["A","会議に参加いたします。","かいぎにさんかいたします。","Kaigi ni sanka itashimasu.","我會參加會議。","会議|受詞;参加いたします|動詞"]],v:[
+["お世話になっております","おせわになっております","osewa ni natte orimasu","承蒙照顧（郵件開頭）","片語","商務郵件的固定開頭。"],
+["ご確認ください","ごかくにんください","gokakunin kudasai","請確認","動詞","日程をご確認ください。"],
+["添付","てんぷ","tenpu","附件、附上","受詞","資料を添付します。"],
+["日程","にってい","nittei","日程","受詞","日程を決めます。"],
+["参加","さんか","sanka","參加","受詞","会議に参加します。"],
+["ご連絡","ごれんらく","gorenraku","聯絡（敬稱）","受詞","ご連絡をお待ちしています。"]]},
+{f:"文化、習慣與禮儀",s:"去日本人家作客。",d:[
+["A","お土産を持って行きましょう。","おみやげをもっていきましょう。","Omiyage o motte ikimashō.","帶伴手禮去吧。","お土産|受詞;持って行きましょう|動詞"],
+["B","日本の習慣では、挨拶が大切です。","にほんのしゅうかんでは、あいさつがたいせつです。","Nihon no shūkan de wa, aisatsu ga taisetsu desu.","在日本的習慣中，招呼很重要。","日本の習慣|片語;挨拶|主詞;大切です|形容詞"],
+["A","遠慮しないで、どうぞ食べてください。","えんりょしないで、どうぞたべてください。","Enryo shinaide, dōzo tabete kudasai.","請不要客氣，儘管吃。","遠慮しないで|片語;食べてください|動詞"]],v:[
+["礼儀","れいぎ","reigi","禮儀","主詞","礼儀を守ります。"],
+["習慣","しゅうかん","shūkan","習慣","主詞","日本の習慣。"],
+["挨拶","あいさつ","aisatsu","招呼、問候","主詞","挨拶をします。"],
+["遠慮","えんりょ","enryo","客氣、顧慮","受詞","遠慮しないでください。"],
+["お土産","おみやげ","omiyage","伴手禮","受詞","お土産を買います。"],
+["気遣い","きづかい","kizukai","體貼、關懷","主詞","気遣いが嬉しいです。"]]},
+{f:"抓重點的閱讀與聽力",s:"練習抓文章與對話的重點。",d:[
+["先生","まず、文章の要点をつかんでください。","まず、ぶんしょうのようてんをつかんでください。","Mazu, bunshō no yōten o tsukande kudasai.","首先，請抓住文章的重點。","文章の要点|受詞;つかんでください|動詞"],
+["学生","内容を推測しながら読むのですね。","ないようをすいそくしながらよむのですね。","Naiyō o suisoku shinagara yomu no desu ne.","邊推測內容邊讀，對吧。","内容|受詞;推測しながら|片語;読む|動詞"],
+["先生","聞き取る力も大切です。","ききとるちからもたいせつです。","Kikitoru chikara mo taisetsu desu.","聽懂的能力也很重要。","聞き取る力|主詞;大切です|形容詞"]],v:[
+["要点","ようてん","yōten","重點","受詞","要点をつかみます。"],
+["内容","ないよう","naiyō","內容","受詞","内容を理解します。"],
+["推測","すいそく","suisoku","推測","受詞","意味を推測します。"],
+["段落","だんらく","danraku","段落","受詞","段落ごとに読みます。"],
+["聞き取る","ききとる","kikitoru","聽懂、聽出","動詞","言葉を聞き取ります。"],
+["読み取る","よみとる","yomitoru","讀懂、領會","動詞","筆者の気持ちを読み取ります。"]]},
+{f:"N3 模擬練習與弱點對策",s:"模擬考後檢討。",d:[
+["A","模擬試験で時間配分を間違えました。","もぎしけんでじかんはいぶんをまちがえました。","Mogi shiken de jikan haibun o machigaemashita.","模擬考時時間分配錯了。","模擬試験|片語;時間配分|受詞;間違えました|動詞"],
+["B","弱点を見直して、対策を立てましょう。","じゃくてんをみなおして、たいさくをたてましょう。","Jakuten o minaoshite, taisaku o tatemashō.","重新檢視弱點，制定對策吧。","弱点|受詞;見直して|動詞;対策|受詞"],
+["A","合格を目指して頑張ります。","ごうかくをめざしてがんばります。","Gōkaku o mezashite ganbarimasu.","以合格為目標努力。","合格|受詞;目指して|動詞;頑張ります|動詞"]],v:[
+["模擬","もぎ","mogi","模擬","片語","模擬試験＝模擬考。"],
+["時間配分","じかんはいぶん","jikan haibun","時間分配","受詞","時間配分を考えます。"],
+["見直す","みなおす","minaosu","重新檢視","動詞","答えを見直します。"],
+["弱点","じゃくてん","jakuten","弱點","受詞","弱点を克服します。"],
+["対策","たいさく","taisaku","對策","受詞","対策を立てます。"],
+["合格","ごうかく","gōkaku","合格、通過","受詞","試験に合格します。"]]}
+);
+CONTENT.push(
+{f:"用連接詞組出複雜句子",s:"說明計畫的理由與轉折。",d:[
+["A","費用が増えました。したがって、計画を見直します。","ひようがふえました。したがって、けいかくをみなおします。","Hiyō ga fuemashita. Shitagatte, keikaku o minaoshimasu.","費用增加了，因此重新檢視計畫。","費用|主詞;増えました|動詞;計画|受詞"],
+["B","一方で、品質は下がっていません。","いっぽうで、ひんしつはさがっていません。","Ippō de, hinshitsu wa sagatte imasen.","另一方面，品質並沒有下降。","一方で|片語;品質|主詞;下がっていません|動詞"],
+["A","ただし、時間は限られています。","ただし、じかんはかぎられています。","Tadashi, jikan wa kagirarete imasu.","不過，時間是有限的。","ただし|片語;時間|主詞;限られています|動詞"]],v:[
+["したがって","したがって","shitagatte","因此","片語","したがって、計画を見直します。"],
+["一方で","いっぽうで","ippō de","另一方面","片語","一方で、品質は保たれています。"],
+["さらに","さらに","sara ni","而且、進一步","副詞","さらに努力が必要です。"],
+["つまり","つまり","tsumari","也就是說","片語","つまり、時間が足りません。"],
+["ただし","ただし","tadashi","不過、但書","片語","ただし、条件があります。"],
+["にもかかわらず","にもかかわらず","ni mo kakawarazu","儘管〜卻","片語","雨にもかかわらず試合が行われました。"]]},
+{f:"有根據地表達意見",s:"討論是否贊成新制度。",d:[
+["A","私はこの制度に賛成です。理由は二つあります。","わたしはこのせいどにさんせいです。りゆうはふたつあります。","Watashi wa kono seido ni sansei desu. Riyū wa futatsu arimasu.","我贊成這個制度，理由有兩個。","私|主詞;賛成です|形容詞;理由|主詞"],
+["B","反対の立場からも考えてみましょう。","はんたいのたちばからもかんがえてみましょう。","Hantai no tachiba kara mo kangaete mimashō.","也從反對的立場想想吧。","反対の立場|片語;考えてみましょう|動詞"],
+["A","根拠を示して主張することが大切です。","こんきょをしめしてしゅちょうすることがたいせつです。","Konkyo o shimeshite shuchō suru koto ga taisetsu desu.","提出根據來主張很重要。","根拠|受詞;主張すること|主詞;大切です|形容詞"]],v:[
+["根拠","こんきょ","konkyo","根據","受詞","根拠を示します。"],
+["主張","しゅちょう","shuchō","主張","受詞","意見を主張します。"],
+["賛成","さんせい","sansei","贊成","形容詞","制度に賛成です。"],
+["反対","はんたい","hantai","反對","形容詞","意見に反対です。"],
+["立場","たちば","tachiba","立場","受詞","相手の立場で考えます。"],
+["意見","いけん","iken","意見","受詞","意見を述べます。"]]},
+{f:"會議與簡報的商務用語",s:"在會議中提出改善方案。",d:[
+["A","本日は改善案をご提案いたします。","ほんじつはかいぜんあんをごていあんいたします。","Honjitsu wa kaizenan o goteian itashimasu.","今天提出改善方案。","本日|副詞;改善案|受詞;ご提案いたします|動詞"],
+["B","資料の目標と課題を共有してください。","しりょうのもくひょうとかだいをきょうゆうしてください。","Shiryō no mokuhyō to kadai o kyōyū shite kudasai.","請分享資料中的目標與課題。","目標と課題|受詞;共有してください|動詞"],
+["A","課題を解決し、品質を改善します。","かだいをかいけつし、ひんしつをかいぜんします。","Kadai o kaiketsu shi, hinshitsu o kaizen shimasu.","解決課題，改善品質。","課題|受詞;解決し|動詞;品質|受詞"]],v:[
+["提案","ていあん","teian","提案","受詞","改善案を提案します。"],
+["資料","しりょう","shiryō","資料","受詞","資料を配ります。"],
+["目標","もくひょう","mokuhyō","目標","受詞","目標を決めます。"],
+["課題","かだい","kadai","課題","受詞","課題を解決します。"],
+["改善","かいぜん","kaizen","改善","受詞","品質を改善します。"],
+["共有","きょうゆう","kyōyū","共享、分享","受詞","情報を共有します。"]]},
+{f:"讀研究與新聞文章",s:"讀研究結果的報導。",d:[
+["A","研究の結果、傾向が明らかになりました。","けんきゅうのけっか、けいこうがあきらかになりました。","Kenkyū no kekka, keikō ga akiraka ni narimashita.","研究結果顯示，趨勢變得明確。","研究の結果|片語;傾向|主詞;明らかになりました|片語"],
+["B","記事の見出しだけでは判断できません。","きじのみだしだけでははんだんできません。","Kiji no midashi dake de wa handan dekimasen.","只看新聞標題無法判斷。","記事の見出し|片語;判断できません|動詞"],
+["A","データを分析してから結論を出しましょう。","でーたをぶんせきしてからけつろんをだしましょう。","Dēta o bunseki shite kara ketsuron o dashimashō.","分析數據後再下結論吧。","データ|受詞;分析してから|片語;結論|受詞"]],v:[
+["研究","けんきゅう","kenkyū","研究","受詞","研究を行います。"],
+["結果","けっか","kekka","結果","主詞","結果が明らかになりました。"],
+["傾向","けいこう","keikō","趨勢、傾向","主詞","増加の傾向があります。"],
+["分析","ぶんせき","bunseki","分析","受詞","データを分析します。"],
+["記事","きじ","kiji","新聞報導、文章","受詞","記事を読みます。"],
+["見出し","みだし","midashi","標題","受詞","見出しを見ます。"]]},
+{f:"日常慣用句",s:"用慣用句聊近況。",d:[
+["A","間違いに気がつきました。","まちがいにきがつきました。","Machigai ni ki ga tsukimashita.","我注意到錯誤了。","間違い|受詞;気がつきました|動詞"],
+["B","この辞書は勉強に役に立ちます。","このじしょはべんきょうにやくにたちます。","Kono jisho wa benkyō ni yaku ni tachimasu.","這本字典對學習很有幫助。","この辞書|主詞;役に立ちます|動詞"],
+["A","電車に間に合ってよかったです。","でんしゃにまにあってよかったです。","Densha ni ma ni atte yokatta desu.","趕上電車太好了。","電車|受詞;間に合って|動詞;よかったです|形容詞"]],v:[
+["気がつく","きがつく","ki ga tsuku","注意到、察覺","動詞","間違いに気がつきます。"],
+["気にする","きにする","ki ni suru","在意","動詞","あまり気にしないでください。"],
+["役に立つ","やくにたつ","yaku ni tatsu","有幫助","動詞","勉強に役に立ちます。"],
+["間に合う","まにあう","ma ni au","趕上、來得及","動詞","電車に間に合います。"],
+["仕方がない","しかたがない","shikata ga nai","沒辦法","片語","雨だから仕方がありません。"],
+["あきらめる","あきらめる","akirameru","放棄","動詞","諦めないでください。"]]},
+{f:"更正式的敬語對應",s:"接待重要客人。",d:[
+["社員","会場をご案内いたします。","かいじょうをごあんないいたします。","Kaijō o goannai itashimasu.","我來為您介紹會場。","会場|受詞;ご案内いたします|動詞"],
+["客","資料を拝見してもよろしいですか。","しりょうをはいけんしてもよろしいですか。","Shiryō o haiken shite mo yoroshii desu ka.","可以看資料嗎？","資料|受詞;拝見してもよろしいですか|動詞"],
+["社員","はい、こちらをご覧ください。","はい、こちらをごらんください。","Hai, kochira o goran kudasai.","好的，請看這邊。","こちら|受詞;ご覧ください|動詞"]],v:[
+["ご案内いたします","ごあんないいたします","goannai itashimasu","為您帶路／介紹","動詞","会場をご案内いたします。"],
+["お目にかかる","おめにかかる","ome ni kakaru","見面（謙讓語）","動詞","お目にかかれて光栄です。"],
+["伺う","うかがう","ukagau","拜訪／詢問（謙讓語）","動詞","明日伺います。"],
+["申し上げる","もうしあげる","mōshiageru","說（謙讓語）","動詞","お礼を申し上げます。"],
+["ご覧ください","ごらんください","goran kudasai","請看","動詞","こちらをご覧ください。"],
+["お持ちいたします","おもちいたします","omochi itashimasu","為您拿（謙讓語）","動詞","荷物をお持ちいたします。"]]},
+{f:"談抽象概念",s:"討論自由與責任。",d:[
+["A","自由には責任が伴います。","じゆうにはせきにんがともないます。","Jiyū ni wa sekinin ga tomonaimasu.","自由伴隨著責任。","自由|片語;責任|主詞;伴います|動詞"],
+["B","価値の概念は時代によって変わります。","かちのがいねんはじだいによってかわります。","Kachi no gainen wa jidai ni yotte kawarimasu.","價值的概念隨時代而變。","価値の概念|主詞;時代によって|片語;変わります|動詞"],
+["A","自分の意識を変えることが大切です。","じぶんのいしきをかえることがたいせつです。","Jibun no ishiki o kaeru koto ga taisetsu desu.","改變自己的意識很重要。","自分の意識|受詞;変えること|主詞;大切です|形容詞"]],v:[
+["概念","がいねん","gainen","概念","主詞","自由の概念。"],
+["存在","そんざい","sonzai","存在","主詞","存在を考えます。"],
+["価値","かち","kachi","價值","受詞","価値があります。"],
+["自由","じゆう","jiyū","自由","主詞","自由には責任が伴います。"],
+["責任","せきにん","sekinin","責任","主詞","責任を持ちます。"],
+["意識","いしき","ishiki","意識","受詞","意識を変えます。"]]},
+{f:"討論社會議題",s:"討論高齡化與環境。",d:[
+["A","高齢化が進み、政策の見直しが必要です。","こうれいかがすすみ、せいさくのみなおしがひつようです。","Kōreika ga susumi, seisaku no minaoshi ga hitsuyō desu.","高齡化加劇，需要重新檢視政策。","高齢化|主詞;進み|動詞;見直し|主詞"],
+["B","環境を守るため、持続可能な社会を目指します。","かんきょうをまもるため、じぞくかのうなしゃかいをめざします。","Kankyō o mamoru tame, jizoku kanō na shakai o mezashimasu.","為了保護環境，以永續社會為目標。","環境|受詞;守るため|片語;社会|受詞"],
+["A","格差の問題も考えなければなりません。","かくさのもんだいもかんがえなければなりません。","Kakusa no mondai mo kangaenakereba narimasen.","也必須思考差距的問題。","格差の問題|受詞;考えなければなりません|動詞"]],v:[
+["環境","かんきょう","kankyō","環境","受詞","環境を守ります。"],
+["少子化","しょうしか","shōshika","少子化","主詞","少子化が進んでいます。"],
+["高齢化","こうれいか","kōreika","高齡化","主詞","高齢化社会。"],
+["格差","かくさ","kakusa","差距","受詞","格差が広がります。"],
+["政策","せいさく","seisaku","政策","受詞","政策を見直します。"],
+["持続可能","じぞくかのう","jizoku kanō","永續的","形容詞","持続可能な社会。"]]},
+{f:"論說文與報告的寫法",s:"討論報告的結構。",d:[
+["先生","序論で論点を示し、本論で説明します。","じょろんでろんてんをしめし、ほんろんでせつめいします。","Joron de ronten o shimeshi, honron de setsumei shimasu.","序論提出論點，本論加以說明。","序論|片語;論点|受詞;本論|片語"],
+["学生","引用する場合は出典を書きます。","いんようするばあいはしゅってんをかきます。","In'yō suru bāi wa shutten o kakimasu.","引用時要寫出處。","引用する場合|片語;出典|受詞;書きます|動詞"],
+["先生","結論では要点を要約してください。","けつろんではようてんをようやくしてください。","Ketsuron de wa yōten o yōyaku shite kudasai.","結論請摘要重點。","結論|片語;要点|受詞;要約してください|動詞"]],v:[
+["序論","じょろん","joron","序論","片語","序論で論点を示します。"],
+["本論","ほんろん","honron","本論","片語","本論で説明します。"],
+["結論","けつろん","ketsuron","結論","片語","結論を述べます。"],
+["引用","いんよう","in'yō","引用","受詞","資料を引用します。"],
+["要約","ようやく","yōyaku","摘要","受詞","要点を要約します。"],
+["論点","ろんてん","ronten","論點","受詞","論点を明確にします。"]]},
+{f:"長篇閱讀的線索",s:"讀長文抓作者意圖。",d:[
+["先生","文脈から筆者の意図を読み取ってください。","ぶんみゃくからひっしゃのいとをよみとってください。","Bunmyaku kara hissha no ito o yomitotte kudasai.","請從文脈讀出作者的意圖。","文脈|片語;筆者の意図|受詞;読み取ってください|動詞"],
+["学生","指示語が何を指すか確認します。","しじごがなにをさすかかくにんします。","Shijigo ga nani o sasu ka kakunin shimasu.","確認指示語指什麼。","指示語|主詞;指すか|動詞;確認します|動詞"],
+["先生","段落構成を意識すると理解しやすくなります。","だんらくこうせいをいしきするとりかいしやすくなります。","Danraku kōsei o ishiki suru to rikai shiyasuku narimasu.","意識到段落結構就容易理解。","段落構成|受詞;意識すると|片語;理解しやすくなります|片語"]],v:[
+["筆者","ひっしゃ","hissha","作者","主詞","筆者の意見。"],
+["意図","いと","ito","意圖","受詞","意図を読み取ります。"],
+["文脈","ぶんみゃく","bunmyaku","文脈、上下文","受詞","文脈で判断します。"],
+["省略","しょうりゃく","shōryaku","省略","受詞","主語が省略されています。"],
+["指示語","しじご","shijigo","指示語（これ・それ等）","主詞","指示語を確認します。"],
+["段落構成","だんらくこうせい","danraku kōsei","段落結構","受詞","段落構成を意識します。"]]},
+{f:"精聽與做筆記",s:"聽演講並做筆記。",d:[
+["A","話の要点をメモしながら聞きます。","はなしのようてんをめもしながらききます。","Hanashi no yōten o memo shinagara kikimasu.","邊記重點邊聽。","要点|受詞;メモしながら|片語;聞きます|動詞"],
+["B","速くて聞き逃した部分があります。","はやくてききのがしたぶぶんがあります。","Hayakute kikinogashita bubun ga arimasu.","有些部分太快沒聽到。","速くて|形容詞;聞き逃した部分|主詞;あります|動詞"],
+["A","集中して、後で要約しましょう。","しゅうちゅうして、あとでようやくしましょう。","Shūchū shite, ato de yōyaku shimashō.","集中精神，之後再摘要吧。","集中して|動詞;後で|副詞;要約しましょう|動詞"]],v:[
+["要約する","ようやくする","yōyaku suru","摘要","動詞","話を要約します。"],
+["メモ","めも","memo","筆記、備忘","受詞","メモを取ります。"],
+["要点","ようてん","yōten","重點","受詞","要点を聞き取ります。"],
+["聞き逃す","ききのがす","kikinogasu","沒聽到、漏聽","動詞","言葉を聞き逃しました。"],
+["速さ","はやさ","hayasa","速度","主詞","話す速さ。"],
+["集中","しゅうちゅう","shūchū","集中","受詞","集中して聞きます。"]]},
+{f:"N2 模擬考檢討",s:"模擬考後調整策略。",d:[
+["A","模擬試験で配点の高い問題を落としました。","もぎしけんではいてんのたかいもんだいをおとしました。","Mogi shiken de haiten no takai mondai o otoshimashita.","模擬考漏掉了配分高的題目。","模擬試験|片語;問題|受詞;落としました|動詞"],
+["B","時間配分を見直し、弱点を克服しましょう。","じかんはいぶんをみなおし、じゃくてんをこくふくしましょう。","Jikan haibun o minaoshi, jakuten o kokufuku shimashō.","重新檢視時間分配，克服弱點吧。","時間配分|受詞;見直し|動詞;弱点|受詞"],
+["A","合格基準まであと少しです。","ごうかくきじゅんまであとすこしです。","Gōkaku kijun made ato sukoshi desu.","離合格標準只差一點了。","合格基準|片語;あと少しです|片語"]],v:[
+["模擬試験","もぎしけん","mogi shiken","模擬考","受詞","模擬試験を受けます。"],
+["配点","はいてん","haiten","配分","主詞","配点が高い問題。"],
+["時間配分","じかんはいぶん","jikan haibun","時間分配","受詞","時間配分を決めます。"],
+["見直し","みなおし","minaoshi","重新檢視","受詞","見直しの時間を取ります。"],
+["弱点克服","じゃくてんこくふく","jakuten kokufuku","克服弱點","受詞","弱点克服を目指します。"],
+["合格基準","ごうかくきじゅん","gōkaku kijun","合格標準","片語","合格基準に達します。"]]}
+);
+CONTENT.push(
+{f:"書面與古典色彩的句型",s:"讀正式文章中的句型。",d:[
+["筆者","この決定は、やむを得ないものであった。","このけっていは、やむをえないものであった。","Kono kettei wa, yamu o enai mono de atta.","這個決定是不得已的。","この決定|主詞;やむを得ない|片語"],
+["筆者","成功は努力の結果にほかならない。","せいこうはどりょくのけっかにほかならない。","Seikō wa doryoku no kekka ni hoka naranai.","成功正是努力的結果。","成功|主詞;結果にほかならない|片語"],
+["筆者","彼は夢を実現すべく努力を続けた。","かれはゆめをじつげんすべくどりょくをつづけた。","Kare wa yume o jitsugen subeku doryoku o tsuzuketa.","他為了實現夢想持續努力。","彼|主詞;夢|受詞;実現すべく|片語;努力|受詞"]],v:[
+["〜ざるを得ない","〜ざるをえない","~zaru o enai","不得不〜","片語","行かざるを得ません。"],
+["〜にほかならない","〜にほかならない","~ni hoka naranai","正是〜、無非是〜","片語","努力の結果にほかならない。"],
+["〜をもって","〜をもって","~o motte","以〜（手段／時點）","片語","本日をもって終了します。"],
+["〜べく","〜べく","~beku","為了〜","片語","実現すべく努力します。"],
+["〜がごとく","〜がごとく","~ga gotoku","宛如〜","片語","夢のごとく過ぎました。"],
+["〜んがため","〜んがため","~n ga tame","為了〜（古典）","片語","勝たんがため戦いました。"]]},
+{f:"論文的結構與用語",s:"討論研究論文。",d:[
+["学生","先行研究を踏まえて仮説を立てました。","せんこうけんきゅうをふまえてかせつをたてました。","Senkō kenkyū o fumaete kasetsu o tatemashita.","根據先行研究提出了假設。","先行研究|受詞;踏まえて|動詞;仮説|受詞"],
+["教授","検証の方法を明確にしてください。","けんしょうのほうほうをめいかくにしてください。","Kenshō no hōhō o meikaku ni shite kudasai.","請明確說明驗證方法。","検証の方法|受詞;明確にしてください|片語"],
+["学生","考察では結果の意味を論じます。","こうさつではけっかのいみをろんじます。","Kōsatsu de wa kekka no imi o ronjimasu.","在考察中討論結果的意義。","考察|片語;結果の意味|受詞;論じます|動詞"]],v:[
+["論文","ろんぶん","ronbun","論文","受詞","論文を書きます。"],
+["仮説","かせつ","kasetsu","假設","受詞","仮説を立てます。"],
+["検証","けんしょう","kenshō","驗證","受詞","仮説を検証します。"],
+["先行研究","せんこうけんきゅう","senkō kenkyū","先行研究","受詞","先行研究を調べます。"],
+["考察","こうさつ","kōsatsu","考察、探討","受詞","結果を考察します。"],
+["結論","けつろん","ketsuron","結論","受詞","結論を導きます。"]]},
+{f:"賞析文學作品",s:"討論小說的描寫與主題。",d:[
+["A","この作品は孤独を主題としています。","このさくひんはこどくをしゅだいとしています。","Kono sakuhin wa kodoku o shudai to shite imasu.","這部作品以孤獨為主題。","この作品|主詞;孤独|受詞;主題としています|片語"],
+["B","雨の描写が人物の心を象徴していますね。","あめのびょうしゃがじんぶつのこころをしょうちょうしていますね。","Ame no byōsha ga jinbutsu no kokoro o shōchō shite imasu ne.","雨的描寫象徵人物的內心呢。","雨の描写|主詞;人物の心|受詞;象徴しています|動詞"],
+["A","読み終えた後も余韻が残ります。","よみおえたあともよいんがのこります。","Yomioeta ato mo yoin ga nokorimasu.","讀完後仍留下餘韻。","読み終えた後|片語;余韻|主詞;残ります|動詞"]],v:[
+["作品","さくひん","sakuhin","作品","主詞","作品を読みます。"],
+["描写","びょうしゃ","byōsha","描寫","主詞","自然の描写。"],
+["象徴","しょうちょう","shōchō","象徵","受詞","心を象徴します。"],
+["主題","しゅだい","shudai","主題","受詞","主題を考えます。"],
+["批評","ひひょう","hihyō","批評","受詞","作品を批評します。"],
+["余韻","よいん","yoin","餘韻","主詞","余韻が残ります。"]]},
+{f:"談判與達成協議",s:"商務談判確認條件。",d:[
+["A","条件について交渉を続けましょう。","じょうけんについてこうしょうをつづけましょう。","Jōken ni tsuite kōshō o tsuzukemashō.","繼續就條件進行談判吧。","条件|片語;交渉|受詞;続けましょう|動詞"],
+["B","双方が譲歩すれば合意できます。","そうほうがじょうほすればごういできます。","Sōhō ga jōho sureba gōi dekimasu.","雙方讓步就能達成協議。","双方|主詞;譲歩すれば|動詞;合意できます|動詞"],
+["A","契約の内容を確認してから署名します。","けいやくのないようをかくにんしてからしょめいします。","Keiyaku no naiyō o kakunin shite kara shomei shimasu.","確認合約內容後再簽名。","契約の内容|受詞;確認してから|片語;署名します|動詞"]],v:[
+["交渉","こうしょう","kōshō","談判、交涉","受詞","交渉を行います。"],
+["条件","じょうけん","jōken","條件","受詞","条件を提示します。"],
+["譲歩","じょうほ","jōho","讓步","受詞","双方が譲歩します。"],
+["合意","ごうい","gōi","協議、共識","受詞","合意に達します。"],
+["契約","けいやく","keiyaku","合約","受詞","契約を結びます。"],
+["妥協","だきょう","dakyō","妥協","受詞","妥協点を見つけます。"]]},
+{f:"深度討論時事",s:"討論政策對社會的影響。",d:[
+["A","新しい政策が経済に与える影響を考えます。","あたらしいせいさくがけいざいにあたえるえいきょうをかんがえます。","Atarashii seisaku ga keizai ni ataeru eikyō o kangaemasu.","思考新政策對經濟的影響。","新しい政策|主詞;経済|受詞;影響|受詞"],
+["B","世論の動向も無視できません。","よろんのどうこうもむしできません。","Yoron no dōkō mo mushi dekimasen.","輿論動向也不能忽視。","世論の動向|主詞;無視できません|動詞"],
+["A","外交の課題として慎重に扱うべきです。","がいこうのかだいとしてしんちょうにあつかうべきです。","Gaikō no kadai to shite shinchō ni atsukau beki desu.","應作為外交課題謹慎處理。","外交の課題|片語;慎重に|副詞;扱うべきです|動詞"]],v:[
+["政策","せいさく","seisaku","政策","主詞","政策を発表します。"],
+["外交","がいこう","gaikō","外交","受詞","外交問題。"],
+["経済","けいざい","keizai","經濟","受詞","経済が成長します。"],
+["世論","よろん","yoron","輿論","主詞","世論を調査します。"],
+["影響","えいきょう","eikyō","影響","受詞","影響を与えます。"],
+["課題","かだい","kadai","課題","受詞","課題を解決します。"]]},
+{f:"細膩的語感與副詞",s:"體會副詞的細微差別。",d:[
+["A","彼はあえて難しい道を選んだ。","かれはあえてむずかしいみちをえらんだ。","Kare wa aete muzukashii michi o eranda.","他特意選擇了困難的路。","彼|主詞;あえて|副詞;難しい道|受詞;選んだ|動詞"],
+["B","何気ない一言が心に残りました。","なにげないひとことがこころにのこりました。","Nanigenai hitokoto ga kokoro ni nokorimashita.","一句不經意的話留在心裡。","何気ない一言|主詞;心に残りました|片語"],
+["A","むしろ、今が良い機会かもしれません。","むしろ、いまがよいきかいかもしれません。","Mushiro, ima ga yoi kikai ka mo shiremasen.","倒不如說，現在正是好機會。","むしろ|副詞;今|主詞;良い機会|片語"]],v:[
+["微妙","びみょう","bimyō","微妙","形容詞","微妙な違いがあります。"],
+["あえて","あえて","aete","特意、敢於","副詞","あえて反対します。"],
+["むしろ","むしろ","mushiro","倒不如、反而","副詞","むしろ賛成です。"],
+["いわば","いわば","iwaba","可以說是","副詞","いわば家族のような存在です。"],
+["さすがに","さすがに","sasuga ni","果然、到底還是","副詞","さすがに疲れました。"],
+["何気ない","なにげない","nanigenai","不經意的","形容詞","何気ない言葉。"]]},
+{f:"最高敬語與正式禮儀",s:"寫正式的感謝信。",d:[
+["筆者","ご多忙のところ、ご高覧いただき恐縮です。","ごたぼうのところ、ごこうらんいただききょうしゅくです。","Gotabō no tokoro, gokōran itadaki kyōshuku desu.","百忙之中承蒙閱覽，深感惶恐。","ご多忙のところ|片語;ご高覧いただき|動詞;恐縮です|形容詞"],
+["筆者","ご厚意を賜り、心より感謝申し上げます。","ごこういをたまわり、こころよりかんしゃもうしあげます。","Gokōi o tamawari, kokoro yori kansha mōshiagemasu.","承蒙厚意，衷心感謝。","ご厚意|受詞;賜り|動詞;感謝申し上げます|動詞"],
+["筆者","末筆ながら、皆様のご健康をお祈りいたします。","まっぴつながら、みなさまのごけんこうをおいのりいたします。","Mappitsu nagara, minasama no gokenkō o oinori itashimasu.","最後，祝各位身體健康。","末筆ながら|片語;ご健康|受詞;お祈りいたします|動詞"]],v:[
+["ご高覧","ごこうらん","gokōran","閱覽（最高敬稱）","受詞","ご高覧いただきます。"],
+["拝察","はいさつ","haisatsu","揣測（謙讓）","受詞","ご事情を拝察いたします。"],
+["賜る","たまわる","tamawaru","承蒙賜予","動詞","ご厚意を賜りました。"],
+["申し添える","もうしそえる","mōshisoeru","補充說明（謙讓）","動詞","一言申し添えます。"],
+["ご多忙のところ","ごたぼうのところ","gotabō no tokoro","百忙之中","片語","ご多忙のところ恐縮です。"],
+["恐縮","きょうしゅく","kyōshuku","惶恐、不好意思","形容詞","恐縮ですがお願いします。"]]},
+{f:"學術發表與質疑",s:"發表後回答提問。",d:[
+["発表者","研究結果を発表いたします。","けんきゅうけっかをはっぴょういたします。","Kenkyū kekka o happyō itashimasu.","我來發表研究結果。","研究結果|受詞;発表いたします|動詞"],
+["質問者","根拠について質問があります。","こんきょについてしつもんがあります。","Konkyo ni tsuite shitsumon ga arimasu.","關於根據，我有問題。","根拠|片語;質問|主詞;あります|動詞"],
+["発表者","データに基づいて主張を結論づけました。","でーたにもとづいてしゅちょうをけつろんづけました。","Dēta ni motozuite shuchō o ketsuronzukemashita.","根據數據得出主張的結論。","データに基づいて|片語;主張|受詞;結論づけました|動詞"]],v:[
+["発表","はっぴょう","happyō","發表","受詞","結果を発表します。"],
+["質疑応答","しつぎおうとう","shitsugi ōtō","問答環節","受詞","質疑応答を行います。"],
+["反論","はんろん","hanron","反駁","受詞","反論に答えます。"],
+["根拠","こんきょ","konkyo","根據","受詞","根拠を示します。"],
+["主張","しゅちょう","shuchō","主張","受詞","主張を述べます。"],
+["結論づける","けつろんづける","ketsuronzukeru","下結論","動詞","主張を結論づけます。"]]},
+{f:"辯論與說服",s:"在辯論中回應對方。",d:[
+["A","前提が正しいかどうか検討すべきです。","ぜんていがただしいかどうかけんとうすべきです。","Zentei ga tadashii ka dō ka kentō subeki desu.","應該檢討前提是否正確。","前提|主詞;正しいかどうか|片語;検討すべきです|動詞"],
+["B","論理的な反証を示してください。","ろんりてきなはんしょうをしめしてください。","Ronriteki na hanshō o shimeshite kudasai.","請提出邏輯上的反證。","論理的な反証|受詞;示してください|動詞"],
+["A","相手の立場を理解した上で説得します。","あいてのたちばをりかいしたうえでせっとくします。","Aite no tachiba o rikai shita ue de settoku shimasu.","理解對方立場後再說服。","相手の立場|受詞;理解した上で|片語;説得します|動詞"]],v:[
+["説得","せっとく","settoku","說服","受詞","相手を説得します。"],
+["論理","ろんり","ronri","邏輯","主詞","論理的に考えます。"],
+["反証","はんしょう","hanshō","反證","受詞","反証を示します。"],
+["前提","ぜんてい","zentei","前提","主詞","前提を確認します。"],
+["結論","けつろん","ketsuron","結論","受詞","結論を導きます。"],
+["相手の立場","あいてのたちば","aite no tachiba","對方的立場","受詞","相手の立場で考えます。"]]},
+{f:"批判性閱讀",s:"檢視文章的論據與偏見。",d:[
+["先生","筆者の前提と論拠を批判的に読みましょう。","ひっしゃのぜんていとろんきょをひはんてきによみましょう。","Hissha no zentei to ronkyo o hihanteki ni yomimashō.","批判性地閱讀作者的前提與論據。","前提と論拠|受詞;批判的に|副詞;読みましょう|動詞"],
+["学生","解釈に偏りがないか確認します。","かいしゃくにかたよりがないかかくにんします。","Kaishaku ni katayori ga nai ka kakunin shimasu.","確認解讀是否有偏頗。","解釈|片語;偏り|主詞;確認します|動詞"],
+["先生","客観的な視点が大切です。","きゃっかんてきなしてんがたいせつです。","Kyakkan teki na shiten ga taisetsu desu.","客觀的視角很重要。","客観的な視点|主詞;大切です|形容詞"]],v:[
+["批判","ひはん","hihan","批判","受詞","批判的に読みます。"],
+["前提","ぜんてい","zentei","前提","受詞","前提を疑います。"],
+["論拠","ろんきょ","ronkyo","論據","受詞","論拠を示します。"],
+["偏り","かたより","katayori","偏頗","主詞","偏りがあります。"],
+["解釈","かいしゃく","kaishaku","解讀","受詞","文章を解釈します。"],
+["客観的","きゃっかんてき","kyakkan teki","客觀的","形容詞","客観的に判断します。"]]},
+{f:"精聽與速記",s:"聽演講做速記。",d:[
+["A","要点を速記しながら聞き取ります。","ようてんをそっきしながらききとります。","Yōten o sokki shinagara kikitorimasu.","邊速記重點邊聽懂。","要点|受詞;速記しながら|片語;聞き取ります|動詞"],
+["B","記録を後で要約にまとめましょう。","きろくをあとでようやくにまとめましょう。","Kiroku o ato de yōyaku ni matomemashō.","之後把記錄整理成摘要吧。","記録|受詞;後で|副詞;まとめましょう|動詞"],
+["A","集中力を保つことが大切です。","しゅうちゅうりょくをたもつことがたいせつです。","Shūchūryoku o tamotsu koto ga taisetsu desu.","保持專注力很重要。","集中力|受詞;保つこと|主詞;大切です|形容詞"]],v:[
+["速記","そっき","sokki","速記","受詞","要点を速記します。"],
+["要点","ようてん","yōten","重點","受詞","要点をつかみます。"],
+["聞き取る","ききとる","kikitoru","聽懂","動詞","言葉を聞き取ります。"],
+["要約","ようやく","yōyaku","摘要","受詞","要約にまとめます。"],
+["記録","きろく","kiroku","記錄","受詞","記録を残します。"],
+["集中力","しゅうちゅうりょく","shūchūryoku","專注力","受詞","集中力を保ちます。"]]},
+{f:"N1 總複習與模擬考",s:"最後衝刺檢討。",d:[
+["A","模擬試験で弱点を確認しました。","もぎしけんでじゃくてんをかくにんしました。","Mogi shiken de jakuten o kakunin shimashita.","在模擬考中確認了弱點。","模擬試験|片語;弱点|受詞;確認しました|動詞"],
+["B","時間配分と見直しの時間を確保しましょう。","じかんはいぶんとみなおしのじかんをかくほしましょう。","Jikan haibun to minaoshi no jikan o kakuho shimashō.","確保時間分配與檢查的時間吧。","時間配分|受詞;見直しの時間|受詞;確保しましょう|動詞"],
+["A","総復習をして合格を目指します。","そうふくしゅうをしてごうかくをめざします。","Sōfukushū o shite gōkaku o mezashimasu.","做總複習，以合格為目標。","総復習|受詞;合格|受詞;目指します|動詞"]],v:[
+["模擬試験","もぎしけん","mogi shiken","模擬考","受詞","模擬試験を受けます。"],
+["合格基準","ごうかくきじゅん","gōkaku kijun","合格標準","片語","合格基準に達します。"],
+["時間配分","じかんはいぶん","jikan haibun","時間分配","受詞","時間配分を決めます。"],
+["見直し","みなおし","minaoshi","檢查、重新檢視","受詞","見直しをします。"],
+["弱点","じゃくてん","jakuten","弱點","受詞","弱点を克服します。"],
+["総復習","そうふくしゅう","sōfukushū","總複習","受詞","総復習をします。"]]}
+);
+var ROLE_COLORS={"主詞":"#3b82c4","受詞":"#2f9e6e","動詞":"#d9534f","形容詞":"#c79a12","副詞":"#8b5cc7","片語":"#e07b2a"};
+var ICONS={
+home:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M9.5 20v-5h5v5"/>',
+map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/>',
+medal:'<circle cx="12" cy="9" r="5"/><path d="m8.6 13.2-1.6 7.3 5-2.8 5 2.8-1.6-7.3"/>',
+play:'<path d="M7 4.5v15l13-7.5Z" fill="currentColor" stroke="none"/>',
+book:'<path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z"/><path d="M4 18a2 2 0 0 1 2-2h13"/>',
+sparkles:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-2 3h4Z"/>',
+download:'<path d="M12 4v11M7 11l5 5 5-5"/><path d="M4 20h16"/>',
+volume:'<path d="M4 10v4h3l5 4V6l-5 4Z"/><path d="M15.5 9.5a4 4 0 0 1 0 5M18 7a7.5 7.5 0 0 1 0 10"/>',
+check:'<path d="m4.5 12.5 5 5 10-11"/>',
+left:'<path d="m14.5 5-7 7 7 7"/>',
+right:'<path d="m9.5 5 7 7-7 7"/>'
+};
+function icon(name,style){
+return '<svg class="icon" '+(style?'style="'+style+'" ':'')+'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg>';
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function roundInfo(r){
+r=Math.min(TOTAL,Math.max(1,r));
+var li=Math.floor((r-1)/36), level=LEVELS[li], within=r-level.start;
+var ci=Math.floor(within/3), ric=(within%3)+1;
+return {round:r,level:level,levelIndex:li,chapterIndex:ci,chapterTitle:level.chapters[ci][0],
+chapterBadge:level.chapters[ci][1],roundInChapter:ric,
+chapterLastRound:level.start+ci*3+2,isChapterEnd:ric===3,isLevelEnd:within===35,
+content:CONTENT[li*12+ci]};
+}
+function seededShuffle(arr,seed){
+var a=arr.slice(), s=seed>>>0;
+for(var i=a.length-1;i>0;i--){s=(s*1664525+1013904223)>>>0;var j=s%(i+1);var t=a[i];a[i]=a[j];a[j]=t;}
+return a;
+}
+function vocabSet(info){
+var v=info.content.v, start=(info.roundInChapter-1)*2, out=[];
+for(var i=0;i<4;i++) out.push(v[(start+i)%v.length]);
+return out;
+}
+function makeQuiz(info){
+var c=info.content, quiz=[];
+var line=c.d[(info.roundInChapter-1)%c.d.length];
+var parts=line[5].split(";").map(function(p){var x=p.split("|");return {text:x[0],role:x[1]};});
+var blank=null;
+for(var i=parts.length-1;i>=0;i--){if(parts[i].role==="動詞"&&line[1].indexOf(parts[i].text)>=0){blank=parts[i];break;}}
+if(!blank){for(var k=parts.length-1;k>=0;k--){if(line[1].indexOf(parts[k].text)>=0){blank=parts[k];break;}}}
+if(blank){
+var pool=[];
+c.d.forEach(function(l){l[5].split(";").forEach(function(p){var t=p.split("|")[0];if(t!==blank.text&&pool.indexOf(t)<0)pool.push(t);});});
+c.v.forEach(function(v){if(v[0]!==blank.text&&pool.indexOf(v[0])<0)pool.push(v[0]);});
+var opts=seededShuffle(pool,info.round*97+13).slice(0,3); opts.push(blank.text);
+opts=seededShuffle(opts,info.round*57+7);
+quiz.push({question:line[1].replace(blank.text,"＿＿＿＿"),options:opts,
+answerIndex:opts.indexOf(blank.text),
+explanation:"正解是「"+blank.text+"」。整句意思是："+line[4]});
+}
+var vs=vocabSet(info), target=vs[1];
+var zhPool=c.v.map(function(v){return v[3];}).filter(function(z){return z!==target[3];});
+var opts2=seededShuffle(zhPool,info.round*31+3).slice(0,3); opts2.push(target[3]);
+opts2=seededShuffle(opts2,info.round*71+11);
+quiz.push({question:"「"+target[0]+"」（"+target[1]+"）是什麼意思？",options:opts2,
+answerIndex:opts2.indexOf(target[3]),
+explanation:"「"+target[0]+"」是「"+target[3]+"」。"+target[5]});
+return quiz;
+}
+function roleChip(role){
+var color=ROLE_COLORS[role]||"#8a9bab";
+return '<span class="role" style="background:'+color+'22;color:'+color+'"><i></i>'+esc(role)+'</span>';
+}
+function bar(value,total){
+var pct=total===0?0:Math.round(value/total*100);
+return '<div class="bar" role="progressbar" aria-valuenow="'+value+'" aria-valuemin="0" aria-valuemax="'+total+'"><i style="width:'+pct+'%"></i></div>';
+}
+var state={
+tab:"home", mapLevel:0, openRound:null,
+completed:new Set([1]),
+answers:{}, known:new Set(), flipped:new Set(), showRomaji:true,
+justCompleted:false, notice:"", downloadMsg:""
+};
+function saveProgress(){
+ try{localStorage.setItem("nihongoPwaProgress",JSON.stringify({completed:Array.from(state.completed),mapLevel:state.mapLevel}));}catch(e){}
+}
+try{
+ var saved=JSON.parse(localStorage.getItem("nihongoPwaProgress")||"null");
+ if(saved&&Array.isArray(saved.completed)){state.completed=new Set(saved.completed.filter(function(n){return Number.isInteger(n)&&n>=1&&n<=TOTAL;}));}
+ if(saved&&Number.isInteger(saved.mapLevel)&&saved.mapLevel>=0&&saved.mapLevel<LEVELS.length) state.mapLevel=saved.mapLevel;
+}catch(e){}
+
+function nextRound(){
+var r=1; while(r<=TOTAL&&state.completed.has(r)) r++;
+return Math.min(r,TOTAL);
+}
+function earnedChapterBadges(){
+var n=0;
+LEVELS.forEach(function(level){level.chapters.forEach(function(_,ci){
+if(state.completed.has(level.start+ci*3+2)) n++;
+});});
+return n;
+}
+function render(){
+saveProgress();
+var app=document.getElementById("app");
+if(state.openRound!==null){app.innerHTML=lessonHTML(state.openRound);return;}
+var body="";
+if(state.tab==="home") body=homeHTML();
+else if(state.tab==="map") body=mapHTML();
+else body=badgesHTML();
+app.innerHTML='<main class="wrap">'+body+'</main>'+navHTML();
+}
+function navHTML(){
+var tabs=[["home","首頁","home"],["map","課程地圖","map"],["badges","徽章牆","medal"]];
+return '<nav class="bottom-nav" aria-label="主要分頁"><div class="inner">'+tabs.map(function(t){
+return '<button type="button" data-action="tab" data-tab="'+t[0]+'" aria-pressed="'+(state.tab===t[0])+'">'+icon(t[2])+t[1]+'</button>';
+}).join("")+'</div></nav>';
+}
+function homeHTML(){
+var nr=nextRound(), info=roundInfo(nr), done=state.completed.size, allDone=done>=TOTAL;
+var toBadge=info.chapterLastRound-nr+1;
+var html='<section class="hero" aria-label="下一回合">'
++'<p class="kicker">'+(allDone?"全部 180 回合完成":"下一回合 · "+info.level.code+" 第 "+(info.chapterIndex+1)+" 章")+'</p>'
++'<h1>'+(allDone?"N1 達人，完課啦！":"第 "+nr+" 回合｜"+esc(info.chapterTitle))+'</h1>'
++(allDone?"":'<p class="sub">本章第 '+info.roundInChapter+' / 3 回合 · 距離「'+esc(info.chapterBadge)+'」還差 '+toBadge+' 回合</p>')
++'<div class="progress-row">'+bar(done,TOTAL)+'<span class="progress-num">'+done+' / '+TOTAL+'</span></div>'
++(allDone?"":'<button type="button" class="primary" data-action="open" data-round="'+nr+'">'+icon("play")+'開始第 '+nr+' 回合</button>')
++'</section>';
+html+='<section class="stats" aria-label="學習概況">'
++'<button type="button" class="stat" data-action="tab" data-tab="map">'+icon("book","color:var(--accent)")+'<div class="num">'+info.level.code+'</div><div class="lab">目前級別 · '+esc(info.level.name)+'</div></button>'
++'<button type="button" class="stat" data-action="tab" data-tab="badges">'+icon("medal","color:var(--gold)")+'<div class="num">'+earnedChapterBadges()+' / 60</div><div class="lab">章節徽章</div></button>'
++'<div class="stat">'+icon("sparkles","color:var(--pink)")+'<div class="num">'+Math.round(done/TOTAL*100)+'%</div><div class="lab">全程進度</div></div>'
++'</section>';
+html+='<section class="download-card"><h2>把學習小教室加入主畫面</h2><p>可透過瀏覽器選單選擇「安裝應用程式」或「加入主畫面」，下次就能像 App 一樣開啟。學習進度會保存在目前裝置與瀏覽器中。</p></section>';
+html+='<h2 class="section">N5 到 N1 路線</h2>';
+LEVELS.forEach(function(level){
+var d=0; for(var i=0;i<36;i++) if(state.completed.has(level.start+i)) d++;
+var current=info.level.code===level.code&&!allDone;
+html+='<button type="button" class="level-card'+(current?" current":"")+'" data-action="map-level" data-level="'+LEVELS.indexOf(level)+'">'
++'<span class="level-head"><b>'+level.code+' <span>'+esc(level.name)+'</span></b><span class="count">'+d+' / 36 回合</span></span>'
++bar(d,36)
++'<span class="level-note">'+(d===36?icon("trophy","color:var(--gold)")+esc(level.levelBadge)+" 已解鎖":icon("lock")+"完成 36 回合解鎖「"+esc(level.levelBadge)+"」")+'</span>'
++'</button>';
+});
+return html;
+}
+function mapHTML(){
+var nr=nextRound(), level=LEVELS[state.mapLevel];
+var html='<h1 class="page-title">課程地圖</h1><p class="page-sub">60 章、180 回合，點任一回合開始練習。</p>';
+html+='<div class="level-tabs" role="tablist" aria-label="級別">'+LEVELS.map(function(l,i){
+return '<button type="button" role="tab" aria-selected="'+(i===state.mapLevel)+'" data-action="map-tab" data-level="'+i+'">'+l.code+'</button>';
+}).join("")+'</div>';
+html+='<p style="font-weight:800;margin:0 0 12px">'+level.code+' · '+esc(level.name)
++'<span style="color:var(--dim);font-weight:500;font-size:.9rem">　第 '+level.start+'–'+(level.start+35)+' 回合</span></p>';
+level.chapters.forEach(function(chapter,ci){
+var rounds=[0,1,2].map(function(k){return level.start+ci*3+k;});
+var chapterDone=rounds.every(function(r){return state.completed.has(r);});
+html+='<section class="chapter" aria-label="第 '+(ci+1)+' 章 '+esc(chapter[0])+'">'
++'<div class="chapter-head"><b>第 '+(ci+1)+' 章：'+esc(chapter[0])+'</b>'
++'<span class="badge-pill'+(chapterDone?" earned":"")+'">'+icon(chapterDone?"medal":"lock")+'<span class="jp">'+esc(chapter[1])+'</span></span></div>'
++'<div class="rounds">'+rounds.map(function(r){
+var done=state.completed.has(r), isNext=r===nr&&state.completed.size<TOTAL;
+return '<button type="button" class="round-btn'+(done?" done":isNext?" next":"")+'" data-action="open" data-round="'+r+'" aria-label="第 '+r+' 回合'+(done?"（已完成）":isNext?"（下一回合）":"")+'">'+(done?icon("check"):"")+'第 '+r+' 回合</button>';
+}).join("")+'</div></section>';
+});
+return html;
+}
+function badgesHTML(){
+var html='<h1 class="page-title">徽章牆</h1><p class="page-sub">每完成一章解鎖一個章節徽章，每完成一級解鎖完課徽章。已收集 '+earnedChapterBadges()+' / 60。</p>';
+html+='<h2 class="section">級別完課徽章</h2><div class="badge-grid">'+LEVELS.map(function(level){
+var earned=state.completed.has(level.start+35);
+return '<div class="badge-cell'+(earned?" earned":"")+'">'+icon("trophy")+'<b>'+esc(level.levelBadge)+'</b><span>第 '+(level.start+35)+' 回合</span></div>';
+}).join("")+'</div>';
+LEVELS.forEach(function(level){
+html+='<h2 class="section">'+level.code+' · '+esc(level.name)+'</h2><div class="badge-grid chapters">'
++level.chapters.map(function(chapter,ci){
+var earned=state.completed.has(level.start+ci*3+2);
+return '<div class="badge-cell pink'+(earned?" earned":"")+'">'+icon(earned?"medal":"lock")+'<b class="jp">'+esc(chapter[1])+'</b><span>第 '+(ci+1)+' 章 · 第 '+(level.start+ci*3+2)+' 回合</span></div>';
+}).join("")+'</div>';
+});
+return html;
+}
+function lessonHTML(round){
+var info=roundInfo(round), c=info.content, vs=vocabSet(info), quiz=makeQuiz(info);
+var isDone=state.completed.has(round);
+var focus=["先認識本章核心句型與單字","把句型放進情境裡運用","複習本章，準備解鎖徽章"][info.roundInChapter-1];
+var html='<main class="wrap" style="padding-bottom:56px">';
+html+='<div class="lesson-top"><button type="button" class="back-btn" data-action="back">'+icon("left")+'返回</button>'
++'<label class="romaji-toggle"><input type="checkbox" id="romaji-toggle"'+(state.showRomaji?" checked":"")+'>羅馬拼音</label></div>';
+html+='<p class="lesson-kicker">第 '+round+' 回合｜'+info.level.code+' 第 '+(info.chapterIndex+1)+' 章：'+esc(info.chapterTitle)+'</p>'
++'<h1 class="lesson-title">'+esc(c.f)+'</h1>'
++'<p class="lesson-sub">'+focus+' · 本章第 '+info.roundInChapter+' / 3 回合'
++(info.isChapterEnd?" · 完成本回合解鎖「"+esc(info.chapterBadge)+"」"+(info.isLevelEnd?"與「"+esc(info.level.levelBadge)+"」":"")
+:" · 距離「"+esc(info.chapterBadge)+"」還差 "+(info.chapterLastRound-round+1)+" 回合")
++(isDone?" · 已完成 ✓":"")+'</p>';
+html+='<h2 class="section">情境對話</h2><p class="page-sub" style="margin:-6px 0 12px">'+esc(c.s)+'</p>';
+c.d.forEach(function(line,i){
+var parts=line[5].split(";").map(function(p){var x=p.split("|");return {text:x[0],role:x[1]};});
+html+='<article class="card'+(i%2?" alt":"")+'"><div class="speaker-row"><span class="speaker">'+esc(line[0])+'</span>'
++'<button type="button" class="speak-btn" data-action="speak" data-text="'+esc(line[1])+'" aria-label="朗讀第 '+(i+1)+' 句">'+icon("volume")+'</button></div>'
++'<p class="jp jp-line">'+esc(line[1])+'</p><p class="jp kana">'+esc(line[2])+'</p>'
++(state.showRomaji?'<p class="romaji romaji-line">'+esc(line[3])+'</p>':"")
++'<p class="zh">'+esc(line[4])+'</p>'
++'<div class="parts">'+parts.map(function(p){
+return '<span class="part"><span class="jp">'+esc(p.text)+'</span>'+roleChip(p.role)+'</span>';
+}).join("")+'</div></article>';
+});
+html+='<div class="legend" aria-label="詞性標籤說明">'+["主詞","受詞","動詞","形容詞","副詞","片語"].map(roleChip).join("")+'</div>';
+html+='<h2 class="section">單字與片語</h2>';
+vs.forEach(function(v){
+html+='<article class="card"><div class="vocab-head"><div class="vocab-word">'
++'<span class="jp word">'+esc(v[0])+'</span><span class="jp reading">'+esc(v[1])+'</span>'
++(state.showRomaji?'<span class="romaji" style="color:var(--dim);font-size:.92rem">'+esc(v[2])+'</span>':"")
++roleChip(v[4])+'</div>'
++'<button type="button" class="speak-btn" style="background:var(--surface-alt)" data-action="speak" data-text="'+esc(v[0])+'" aria-label="朗讀 '+esc(v[0])+'">'+icon("volume")+'</button></div>'
++'<p class="vocab-zh">'+esc(v[3])+'</p><p class="vocab-note">'+esc(v[5])+'</p></article>';
+});
+html+='<h2 class="section">選擇填空</h2>';
+var correct=0, answered=0;
+quiz.forEach(function(q,qi){
+var picked=state.answers[qi];
+if(picked!==undefined){answered++; if(picked===q.answerIndex) correct++;}
+html+='<article class="card"><b>第 '+(qi+1)+' 題</b><p class="jp quiz-q">'+esc(q.question)+'</p><div class="options">'
++q.options.map(function(opt,oi){
+var cls="option jp";
+if(picked!==undefined&&oi===q.answerIndex) cls+=" correct";
+else if(picked===oi) cls+=" wrong";
+var mark=picked!==undefined&&oi===q.answerIndex?" ✓":(picked===oi?" ✗":"");
+return '<button type="button" class="'+cls+'" data-action="answer" data-q="'+qi+'" data-o="'+oi+'"'+(picked!==undefined?" disabled":"")+' aria-label="第 '+(qi+1)+' 題選項 '+esc(opt)+'">'+esc(opt)+mark+'</button>';
+}).join("")+'</div>'
++(picked!==undefined?'<p class="feedback" role="status"><b class="'+(picked===q.answerIndex?"good":"bad")+'">'+(picked===q.answerIndex?"答對了！":"再想想，正解如上。")+'</b> '+esc(q.explanation)+'</p>':"")
++'</article>';
+});
+if(answered===quiz.length) html+='<p class="score" role="status">測驗結果：'+correct+' / '+quiz.length+' 題答對</p>';
+html+='<h2 class="section">翻牌配對練習</h2><p class="page-sub" style="margin:-6px 0 12px">點卡片翻面，記住了就標記「記住了」。</p><div class="flip-grid">';
+vs.forEach(function(v,i){
+var flipped=state.flipped.has(i), known=state.known.has(i);
+html+='<div><div class="flip-scene"><button type="button" class="flip-btn" data-action="flip" data-i="'+i+'" aria-label="翻牌卡 '+esc(v[0])+'，點按翻面">'
++'<span class="flip-inner'+(flipped?" flipped":"")+'">'
++'<span class="flip-face"><span class="jp word">'+esc(v[0])+'</span><span class="jp reading">'+esc(v[1])+'</span><span class="hint">點一下翻面</span></span>'
++'<span class="flip-face flip-back">'+(state.showRomaji?'<span class="romaji" style="font-weight:700">'+esc(v[2])+'</span>':"")
++'<span class="word" style="font-size:1.2rem">'+esc(v[3])+'</span>'+roleChip(v[4])+'</span>'
++'</span></button></div>'
++'<button type="button" class="known-btn" data-action="known" data-i="'+i+'" aria-pressed="'+known+'">'+(known?icon("check")+"記住了":"標記記住了")+'</button></div>';
+});
+html+='</div><p class="muted-note" style="margin-top:12px">已記住 '+state.known.size+' / '+vs.length+' 張</p>';
+html+='<section class="summary" style="margin-top:26px"><h2>回合小結</h2><p>這一回合學了「'+esc(info.chapterTitle)+'」：'+esc(c.f)+'。記住這些詞：'
++vs.map(function(v){return esc(v[0])+"（"+esc(v[3])+"）";}).join("、")+'。</p>'
++'<p class="cheer">'+(info.isChapterEnd?"完成這一回合就能解鎖「"+esc(info.chapterBadge)+"」，加油！":"一步一步來，你做得很好！")+'</p></section>';
+if(state.justCompleted&&isDone){
+html+='<div class="complete-banner" role="status">'+icon("trophy")+'<b>第 '+round+' 回合完成！</b>'
++(info.isChapterEnd?"解鎖「"+esc(info.chapterBadge)+"」"+(info.isLevelEnd?"與「"+esc(info.level.levelBadge)+"」":"")+"，太厲害了！"
+:"距離「"+esc(info.chapterBadge)+"」還差 "+(info.chapterLastRound-round)+" 回合。")
++'</div>';
+}
+if(state.notice) html+='<p class="muted-note" role="status" style="margin-top:14px">'+esc(state.notice)+'</p>';
+if(!isDone){
+html+='<button type="button" class="primary" data-action="complete">'+icon("check")+'完成第 '+round+' 回合</button>';
+}else{
+if(round<TOTAL) html+='<button type="button" class="primary" data-action="open" data-round="'+(round+1)+'">前往第 '+(round+1)+' 回合'+icon("right")+'</button>';
+html+='<button type="button" class="secondary" data-action="uncomplete">取消完成標記</button>';
+}
+html+='</main>';
+return html;
+}
+function openRound(r){
+state.openRound=r; state.answers={}; state.known=new Set(); state.flipped=new Set();
+state.justCompleted=false; state.notice="";
+state.showRomaji=roundInfo(r).levelIndex<2;
+render(); window.scrollTo(0,0);
+}
+function speak(text){
+try{
+if(!("speechSynthesis" in window)) throw new Error("no speech");
+var u=new SpeechSynthesisUtterance(text);
+u.lang="ja-JP"; u.rate=0.85;
+window.speechSynthesis.cancel();
+window.speechSynthesis.speak(u);
+}catch(e){
+state.notice="這個裝置目前無法朗讀，可以看假名和羅馬拼音練習。";
+render();
+}
+}
+function downloadSelf(){
+try{
+var html="<!doctype html>\n"+document.documentElement.outerHTML;
+var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+var url=URL.createObjectURL(blob);
+var a=document.createElement("a");
+a.href=url; a.download="日文學習靜態版.html";
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function(){URL.revokeObjectURL(url);},4000);
+state.downloadMsg="已開始下載，下載後用瀏覽器開啟檔案就能離線練習。";
+}catch(e){
+state.downloadMsg="下載沒有成功，請再試一次。";
+}
+render();
+}
+document.addEventListener("click",function(ev){
+var btn=ev.target.closest("[data-action]");
+if(!btn) return;
+var action=btn.getAttribute("data-action");
+if(action==="tab"){state.tab=btn.getAttribute("data-tab");render();window.scrollTo(0,0);}
+else if(action==="map-level"){state.mapLevel=Number(btn.getAttribute("data-level"));state.tab="map";render();window.scrollTo(0,0);}
+else if(action==="map-tab"){state.mapLevel=Number(btn.getAttribute("data-level"));render();}
+else if(action==="open"){openRound(Number(btn.getAttribute("data-round")));}
+else if(action==="back"){state.openRound=null;render();window.scrollTo(0,0);}
+else if(action==="speak"){speak(btn.getAttribute("data-text"));}
+else if(action==="answer"){
+var q=btn.getAttribute("data-q");
+if(state.answers[q]===undefined){state.answers[q]=Number(btn.getAttribute("data-o"));render();}
+}
+else if(action==="flip"){
+var i=Number(btn.getAttribute("data-i"));
+if(state.flipped.has(i)) state.flipped.delete(i); else state.flipped.add(i);
+render();
+}
+else if(action==="known"){
+var k=Number(btn.getAttribute("data-i"));
+if(state.known.has(k)) state.known.delete(k); else state.known.add(k);
+render();
+}
+else if(action==="complete"){
+state.completed.add(state.openRound); state.justCompleted=true; state.notice=""; render();
+}
+else if(action==="uncomplete"){
+state.completed.delete(state.openRound); state.justCompleted=false;
+state.notice="已取消完成標記。"; render();
+}
+else if(action==="download"){downloadSelf();}
+});
+document.addEventListener("change",function(ev){
+if(ev.target&&ev.target.id==="romaji-toggle"){
+state.showRomaji=ev.target.checked; render();
+}
+});
+render();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(err){console.warn("Service worker registration failed",err);});});}</script>
+</body>
+</html>
